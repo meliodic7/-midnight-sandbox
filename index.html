@@ -17,6 +17,8 @@
       --ok: #34d399;
       --warn: #f59e0b;
       --err: #f87171;
+      --cyan: #38bdf8;
+      --violet: #a78bfa;
     }
 
     * {
@@ -89,8 +91,8 @@
 
     .tabs {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
       background: var(--panel);
       border: 1px solid var(--line);
       padding: 5px;
@@ -102,9 +104,9 @@
       background: transparent;
       border: 1px solid transparent;
       color: var(--muted);
-      padding: 9px 6px;
+      padding: 9px 4px;
       border-radius: 8px;
-      font-size: 0.78rem;
+      font-size: 0.73rem;
       font-weight: 500;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -168,6 +170,7 @@
     .badge { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
     .badge-warn { color: var(--warn); }
     .badge-ok { color: var(--ok); }
+    .badge-err { color: var(--err); }
 
     .chat-layout {
       display: flex;
@@ -182,11 +185,12 @@
     .agent-tag {
       display: inline-flex;
       align-items: center;
+      gap: 6px;
       font-size: 0.72rem;
       color: var(--muted);
       background: var(--panel-elev);
       border: 1px solid var(--line);
-      padding: 5px 11px;
+      padding: 5px 10px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -198,6 +202,25 @@
       border-color: var(--accent);
       font-weight: 600;
     }
+
+    .av {
+      width: 18px;
+      height: 18px;
+      border-radius: 6px;
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .av-lg {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+    }
+
+    .av-nyx { background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.45); color: var(--cyan); }
+    .av-dev { background: rgba(52, 211, 153, 0.15); border: 1px solid rgba(52, 211, 153, 0.45); color: var(--ok); }
+    .av-auditor { background: rgba(167, 139, 250, 0.15); border: 1px solid rgba(167, 139, 250, 0.45); color: var(--violet); }
 
     .chat-log {
       flex: 1;
@@ -224,12 +247,12 @@
     .agent-label {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      gap: 8px;
       font-size: 0.7rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--muted);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
       font-weight: 600;
     }
 
@@ -314,8 +337,22 @@
       white-space: nowrap;
     }
 
-    button.primary:active { opacity: 0.85; }
-    button.full { width: 100%; }
+    button.secondary {
+      background: var(--panel-elev);
+      color: var(--text);
+      border: 1px solid var(--line-strong);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+    }
+
+    button.primary:active, button.secondary:active { opacity: 0.85; }
+    button.full, a.full { width: 100%; }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
     label { display: block; font-size: 0.74rem; color: var(--muted); margin-bottom: 6px; }
@@ -327,6 +364,7 @@
       padding: 8px 0;
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
       font-size: 0.84rem;
+      gap: 10px;
     }
 
     .kv:last-child { border-bottom: none; }
@@ -443,6 +481,7 @@
     <div class="tabs">
       <button class="tab-btn active" onclick="switchView('view-agents', this)">Agents</button>
       <button class="tab-btn" onclick="switchView('view-sim', this)">Simulator</button>
+      <button class="tab-btn" onclick="switchView('view-scan', this)">Scan</button>
       <button class="tab-btn" onclick="switchView('view-compact', this)">Compact</button>
       <button class="tab-btn" onclick="switchView('view-quiz', this)">Quiz</button>
     </div>
@@ -459,9 +498,21 @@
 
         <div class="agent-strip">
           <button class="agent-tag active" onclick="setMode('all', this)">All (3)</button>
-          <button class="agent-tag" onclick="setMode('nyx', this)">Nyx</button>
-          <button class="agent-tag" onclick="setMode('dev', this)">Compact Dev</button>
-          <button class="agent-tag" onclick="setMode('auditor', this)">ZK Auditor</button>
+          <button class="agent-tag" onclick="setMode('nyx', this)">
+            <span class="av av-nyx" aria-hidden="true">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+            </span>Nyx
+          </button>
+          <button class="agent-tag" onclick="setMode('dev', this)">
+            <span class="av av-dev" aria-hidden="true">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="8 7 3 12 8 17"/><polyline points="16 7 21 12 16 17"/></svg>
+            </span>Compact Dev
+          </button>
+          <button class="agent-tag" onclick="setMode('auditor', this)">
+            <span class="av av-auditor" aria-hidden="true">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/></svg>
+            </span>ZK Auditor
+          </button>
         </div>
 
         <div class="chat-log" id="chatLog">
@@ -526,7 +577,54 @@
       <p class="note">Educational simulation only. No on-chain transaction is broadcast.</p>
     </section>
 
+    <section id="view-scan" class="view">
+      <div class="card card-featured">
+        <div class="section-head">
+          <h2>Privacy Exposure Checker</h2>
+          <span class="badge badge-ok">Client-Side</span>
+        </div>
+        <p class="note" style="margin-bottom: 12px;">Paste a public address (EVM 0x..., Cardano addr1..., or Midnight-style) to check how public chains expose metadata vs Midnight shielded privacy.</p>
+        <label for="scanAddr">Wallet Address</label>
+        <input id="scanAddr" type="text" placeholder="0x... or addr1... or mn_..." style="margin-bottom: 10px;" onkeydown="if(event.key==='Enter') runScan()" />
+        <button class="primary full" onclick="runScan()">Analyze Privacy</button>
+      </div>
+
+      <div class="card" id="scanResult" style="display: none;">
+        <div class="section-head">
+          <h2>Audit Report</h2>
+          <span class="badge badge-warn" id="scanBadge">Exposed</span>
+        </div>
+        <div class="kv"><span>Detected Format</span><span class="mono" id="scanType">-</span></div>
+        <div class="kv"><span>On-Chain Balance</span><span class="mono" id="scanBal">-</span></div>
+        <div class="kv"><span>Tx History</span><span class="mono" id="scanHist">-</span></div>
+        <div class="kv"><span>Midnight Advantage</span><span class="mono" id="scanAdv">Shielded + Selective Disclosure</span></div>
+        <div style="margin-top: 12px;" id="scanLinkWrap"></div>
+      </div>
+    </section>
+
     <section id="view-compact" class="view">
+      <div class="card card-featured">
+        <div class="section-head">
+          <h2>Compact Contract Builder</h2>
+          <span class="badge badge-ok">Interactive</span>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label for="cName">State Name</label>
+            <input id="cName" type="text" value="count" oninput="buildCompact()" />
+          </div>
+          <div>
+            <label for="cFn">Circuit Function</label>
+            <input id="cFn" type="text" value="increment" oninput="buildCompact()" />
+          </div>
+        </div>
+        <div class="code-head">
+          <span class="badge badge-ok">Generated Template</span>
+          <button class="copy-btn" onclick="copySnippet('sGen', this)">Copy</button>
+        </div>
+        <pre id="sGen"></pre>
+      </div>
+
       <div class="card">
         <div class="code-head">
           <span class="badge badge-ok">01. Ledger State</span>
@@ -571,6 +669,9 @@ export ledger count: Counter;</pre>
         <label for="playerName">Your Name</label>
         <input id="playerName" type="text" placeholder="Enter your name..." style="margin-bottom: 12px;" onkeydown="if(event.key==='Enter') startQuiz()" />
         <button class="primary full" onclick="startQuiz()">Start Quiz</button>
+        <div id="lastScoreBox" style="display: none; margin-top: 12px;">
+          <button class="secondary full" id="shareScoreBtn" onclick="copyScoreForX()">Copy Score for X</button>
+        </div>
       </div>
 
       <div class="card card-featured" id="quizActiveCard" style="display: none;">
@@ -604,6 +705,21 @@ export ledger count: Counter;</pre>
 
   <script>
     let activeMode = 'all';
+    let lastSavedScore = null;
+
+    function getAvatarHtml(name) {
+      const n = (name || '').toLowerCase();
+      if (n.includes('nyx')) {
+        return `<span class="av av-lg av-nyx" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg></span>`;
+      }
+      if (n.includes('compact') || n.includes('dev')) {
+        return `<span class="av av-lg av-dev" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="8 7 3 12 8 17"/><polyline points="16 7 21 12 16 17"/></svg></span>`;
+      }
+      if (n.includes('auditor') || n.includes('zk')) {
+        return `<span class="av av-lg av-auditor" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/></svg></span>`;
+      }
+      return '';
+    }
 
     function switchView(id, btn) {
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
@@ -611,6 +727,7 @@ export ledger count: Counter;</pre>
       document.getElementById(id).classList.add('active');
       btn.classList.add('active');
       if (id === 'view-quiz') renderLeaderboard();
+      if (id === 'view-compact') buildCompact();
     }
 
     function setMode(mode, btn) {
@@ -656,7 +773,7 @@ export ledger count: Counter;</pre>
       if (labelText) {
         const lbl = document.createElement('div');
         lbl.className = 'agent-label';
-        lbl.textContent = labelText;
+        lbl.innerHTML = `${getAvatarHtml(labelText)}<span>${escapeHtml(labelText)}</span>`;
         div.appendChild(lbl);
       }
       const body = document.createElement('div');
@@ -723,6 +840,69 @@ export ledger count: Counter;</pre>
       document.getElementById('pubAmt').textContent = `${amt} DUST`;
       document.getElementById('pubTo').textContent = to;
       document.getElementById('zkProof').textContent = `verified (${Math.random().toString(16).slice(2, 8)})`;
+    }
+
+    function runScan() {
+      const addr = document.getElementById('scanAddr').value.trim();
+      const resBox = document.getElementById('scanResult');
+      const badge = document.getElementById('scanBadge');
+      const linkWrap = document.getElementById('scanLinkWrap');
+      if (!addr) return;
+
+      let type = 'Unknown Format';
+      let bal = 'Depends on chain';
+      let hist = 'Public on ledger';
+      let badgeTxt = 'Check Manually';
+      let badgeCls = 'badge badge-warn';
+      let linkHtml = '';
+
+      if (/^0x[a-fA-F0-9]{40}$/.test(addr)) {
+        type = 'EVM Address (ETH/Base/etc.)';
+        bal = 'Fully Visible';
+        hist = 'Fully Traceable';
+        badgeTxt = 'High Exposure';
+        badgeCls = 'badge badge-err';
+        linkHtml = `<a class="secondary full" href="https://etherscan.io/address/${encodeURIComponent(addr)}" target="_blank" rel="noopener">View on Etherscan</a>`;
+      } else if (/^addr1[a-z0-9]{20,}$/.test(addr)) {
+        type = 'Cardano Public Address';
+        bal = 'Visible via Explorer';
+        hist = 'Publicly Linkable';
+        badgeTxt = 'Medium Exposure';
+        badgeCls = 'badge badge-warn';
+        linkHtml = `<a class="secondary full" href="https://cardanoscan.io/address/${encodeURIComponent(addr)}" target="_blank" rel="noopener">View on Cardanoscan</a>`;
+      } else if (addr.toLowerCase().startsWith('mn_') || addr.toLowerCase().startsWith('midnight')) {
+        type = 'Midnight-Style Shielded';
+        bal = 'Hidden by Default';
+        hist = 'ZK Proof Protected';
+        badgeTxt = 'Shielded';
+        badgeCls = 'badge badge-ok';
+        linkHtml = `<p class="note">Shielded addresses keep balances and private witness data hidden.</p>`;
+      }
+
+      document.getElementById('scanType').textContent = type;
+      document.getElementById('scanBal').textContent = bal;
+      document.getElementById('scanHist').textContent = hist;
+      badge.textContent = badgeTxt;
+      badge.className = badgeCls;
+      linkWrap.innerHTML = linkHtml;
+      resBox.style.display = 'block';
+    }
+
+    function buildCompact() {
+      const stateName = (document.getElementById('cName').value || 'count').replace(/[^a-zA-Z0-9_]/g, '') || 'count';
+      const fnName = (document.getElementById('cFn').value || 'increment').replace(/[^a-zA-Z0-9_]/g, '') || 'increment';
+      const code = `pragma language_version >= 0.14;
+
+import CompactStandardLibrary;
+
+export ledger ${stateName}: Counter;
+
+witness secretNote(): Field;
+
+export circuit ${fnName}(): [] {
+  ${stateName}.increment(1);
+}`;
+      document.getElementById('sGen').textContent = code;
     }
 
     function copySnippet(id, btn) {
@@ -796,6 +976,8 @@ export ledger count: Counter;</pre>
     function nextQ() {
       if (qIdx === quizData.length - 1) {
         saveScore(currentPlayer, score, quizData.length);
+        lastSavedScore = { score, total: quizData.length };
+        document.getElementById('lastScoreBox').style.display = 'block';
         document.getElementById('quizActiveCard').style.display = 'none';
         document.getElementById('quizStartCard').style.display = 'block';
         document.getElementById('playerName').value = '';
@@ -804,6 +986,16 @@ export ledger count: Counter;</pre>
       }
       qIdx++;
       renderQ();
+    }
+
+    function copyScoreForX() {
+      if (!lastSavedScore) return;
+      const txt = `I scored ${lastSavedScore.score}/${lastSavedScore.total} on the Midnight Sandbox Quiz.`;
+      const btn = document.getElementById('shareScoreBtn');
+      navigator.clipboard.writeText(txt).then(() => {
+        btn.textContent = 'Copied for X';
+        setTimeout(() => (btn.textContent = 'Copy Score for X'), 1500);
+      });
     }
 
     function getLB() {
@@ -859,6 +1051,7 @@ export ledger count: Counter;</pre>
       el.textContent = local.toLocaleString('en-IN');
     }
 
+    buildCompact();
     renderLeaderboard();
     loadVisitorCount();
   </script>
