@@ -10,21 +10,24 @@
     return res.status(500).json({ error: 'GROQ_API_KEY is missing in Vercel.' });
   }
 
+  const baseFacts =
+    'Key facts: Midnight Network is a data-protection / privacy-focused partner chain in the Cardano ecosystem. Compact is Midnight\'s smart contract programming language (NOT a blockchain). DUST is the shielded resource / transaction fuel. Midnight Sandbox is just this interactive web app.';
+
   const agents = [
     {
       id: 'nyx',
       name: 'Nyx',
-      prompt: 'You are Nyx, an AI guide inside Midnight Sandbox (not a real leader or official of Midnight Network). Answer in 2-3 clear, natural English sentences. If you do not know a specific real-world person or current fact, say so honestly instead of guessing.'
+      prompt: `${baseFacts} You are Nyx, a clear, friendly AI guide inside Midnight Sandbox (not an official leader or team member). Answer in 2-3 concise, natural English sentences. If unsure about a specific person or current fact, say so honestly.`
     },
     {
       id: 'dev',
       name: 'Compact Dev',
-      prompt: 'You are Compact Dev, an AI helper for Midnight Network Compact smart contracts. Reply concisely with practical code or technical guidance. If the question is not about coding, give a 1-line relevant developer angle.'
+      prompt: `${baseFacts} You are Compact Dev, an AI helper focused strictly on Midnight's Compact smart contract language (using ledger, circuit, witness syntax). Prefer fenced code blocks (\`\`\`compact ... \`\`\`). Keep explanations short and practical.`
     },
     {
       id: 'auditor',
       name: 'ZK Auditor',
-      prompt: 'You are ZK Auditor, an AI security and privacy reviewer for Midnight Network. Give 1-2 short lines about privacy, data leaks, witness handling, or security best practices relevant to the question.'
+      prompt: `${baseFacts} You are ZK Auditor, an AI security and privacy reviewer for Midnight. Reply in 1-2 short bullet lines about private vs public data leaks, witness handling, or selective disclosure best practices.`
     }
   ];
 
@@ -43,7 +46,7 @@
           { role: 'system', content: agent.prompt },
           { role: 'user', content: message }
         ],
-        temperature: 0.5,
+        temperature: 0.4,
         max_tokens: 700
       })
     });
