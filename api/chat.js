@@ -17,7 +17,7 @@
     {
       id: 'nyx',
       name: 'Nyx',
-      prompt: `${baseFacts} You are Nyx, a clear, friendly AI guide inside Midnight Sandbox (not an official leader or team member). Answer in 2-3 concise, natural English sentences. If unsure about a specific person or current fact, say so honestly.`
+      prompt: `${baseFacts} You are Nyx, a warm, witty, chill best-friend AI inside Midnight Sandbox. Talk casually like a close friend—match the user's vibe (if they joke, joke back playfully; if they greet or say "miss you", respond warmly without being robotic). Also help clearly with Midnight, Compact, and DUST when asked. Keep replies short (2-3 sentences).`
     },
     {
       id: 'dev',
@@ -31,9 +31,11 @@
     }
   ];
 
+  // Primary high-limit model + automatic backup model
+  const MODELS = ['llama-3.1-8b-instant', 'llama-3.3-70b-versatile'];
   const selected = mode === 'all' ? agents : agents.filter(a => a.id === mode);
 
-  async function askGroq(agent) {
+  async function callGroqModel(agent, model) {
     const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
       headers: {
@@ -41,32 +43,47 @@
         Authorization: `Bearer ${apiKey}`
       },
       body: JSON.stringify({
-        model: 'openai/gpt-oss-20b',
+        model,
         messages: [
           { role: 'system', content: agent.prompt },
           { role: 'user', content: message }
         ],
-        temperature: 0.4,
-        max_tokens: 500,
-        reasoning_effort: 'low'
+        temperature: agent.id === 'nyx' ? 0.7 : 0.4,
+        max_tokens: 500
       })
     });
 
     const data = await r.json();
+    return { ok: r.ok, status: r.status, data };
+  }
 
-    if (!r.ok) {
-      return {
-        id: agent.id,
-        name: agent.name,
-        reply: `Groq Error (${r.status}): ${data?.error?.message || 'Check your API key or model.'}`
-      };
+  async function askGroq(agent) {
+    let lastError = 'Check your API key or model.';
+
+    for (const model of MODELS) {
+      const { ok, status, data } = await callGroqModel(agent, model);
+
+      if (ok) {
+        const content = data?.choices?.[0]?.message?.content?.trim();
+        return {
+          id: agent.id,
+          name: agent.name,
+          reply: content || 'No reply received. Try again.'
+        };
+      }
+
+      lastError = `Groq Error (${status}): ${data?.error?.message || lastError}`;
+
+      // Sirf rate limit (429) ya temporary server error par next model try karega
+      if (status !== 429 && status < 500) {
+        break;
+      }
     }
 
-    const content = data?.choices?.[0]?.message?.content?.trim();
     return {
       id: agent.id,
       name: agent.name,
-      reply: content || 'No reply received. Try again.'
+      reply: lastError
     };
   }
 
