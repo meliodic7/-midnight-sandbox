@@ -31,8 +31,13 @@
     }
   ];
 
-  // Primary working model + automatic backup model
-  const MODELS = ['openai/gpt-oss-20b', 'llama-3.3-70b-versatile'];
+  // Tumhare Groq account ke teeno active models — ek limit hit ho toh agla try karega
+  const MODELS = [
+    'openai/gpt-oss-20b',
+    'openai/gpt-oss-120b',
+    'qwen/qwen3.8-27b'
+  ];
+
   const selected = mode === 'all' ? agents : agents.filter(a => a.id === mode);
 
   async function callGroqModel(agent, model) {
@@ -46,7 +51,7 @@
       max_tokens: 500
     };
 
-    if (model === 'openai/gpt-oss-20b') {
+    if (model.startsWith('openai/gpt-oss-')) {
       payload.reasoning_effort = 'low';
     }
 
@@ -65,6 +70,7 @@
 
   async function askGroq(agent) {
     let lastError = 'Check your API key or model.';
+    let sawRateLimit = false;
 
     for (const model of MODELS) {
       const { ok, status, data } = await callGroqModel(agent, model);
@@ -78,6 +84,10 @@
         };
       }
 
+      if (status === 429) {
+        sawRateLimit = true;
+      }
+
       lastError = `Groq Error (${status}): ${data?.error?.message || lastError}`;
 
       // Rate limit (429), model missing (404), ya server error par next model try karega
@@ -89,7 +99,9 @@
     return {
       id: agent.id,
       name: agent.name,
-      reply: lastError
+      reply: sawRateLimit
+        ? 'Teeno models ki limit abhi full hai, thodi der baad try karo.'
+        : lastError
     };
   }
 
