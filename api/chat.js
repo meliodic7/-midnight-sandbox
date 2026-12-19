@@ -31,26 +31,32 @@
     }
   ];
 
-  // Primary high-limit model + automatic backup model
-  const MODELS = ['llama-3.1-8b-instant', 'llama-3.3-70b-versatile'];
+  // Primary working model + automatic backup model
+  const MODELS = ['openai/gpt-oss-20b', 'llama-3.3-70b-versatile'];
   const selected = mode === 'all' ? agents : agents.filter(a => a.id === mode);
 
   async function callGroqModel(agent, model) {
+    const payload = {
+      model,
+      messages: [
+        { role: 'system', content: agent.prompt },
+        { role: 'user', content: message }
+      ],
+      temperature: agent.id === 'nyx' ? 0.7 : 0.4,
+      max_tokens: 500
+    };
+
+    if (model === 'openai/gpt-oss-20b') {
+      payload.reasoning_effort = 'low';
+    }
+
     const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${apiKey}`
       },
-      body: JSON.stringify({
-        model,
-        messages: [
-          { role: 'system', content: agent.prompt },
-          { role: 'user', content: message }
-        ],
-        temperature: agent.id === 'nyx' ? 0.7 : 0.4,
-        max_tokens: 500
-      })
+      body: JSON.stringify(payload)
     });
 
     const data = await r.json();
@@ -74,8 +80,8 @@
 
       lastError = `Groq Error (${status}): ${data?.error?.message || lastError}`;
 
-      // Sirf rate limit (429) ya temporary server error par next model try karega
-      if (status !== 429 && status < 500) {
+      // Rate limit (429), model missing (404), ya server error par next model try karega
+      if (status !== 429 && status !== 404 && status < 500) {
         break;
       }
     }
