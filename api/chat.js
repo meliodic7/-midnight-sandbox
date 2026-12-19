@@ -4,17 +4,17 @@ export default async function handler(req, res) {
   }
 
   const { message, mode = 'all' } = req.body || {};
-  const apiKey = process.env.GROQ_API_KEY;
+  const apiKey = (process.env.GROQ_API_KEY || '').trim();
 
   if (!apiKey) {
-    return res.status(500).json({ error: 'GROQ_API_KEY missing in Vercel.' });
+    return res.status(500).json({ error: 'GROQ_API_KEY is missing in Vercel.' });
   }
 
   const agents = [
     {
       id: 'nyx',
-      name: 'Nyx (Midnight Buddy)',
-      prompt: 'You are Nyx, a chill Midnight Network friend. Reply in short, natural Hinglish/English. No robotic phrases. Explain concepts simply.'
+      name: 'Nyx',
+      prompt: 'You are Nyx, a chill Midnight Network friend. Reply in short, natural English. No robotic phrases. Explain concepts simply.'
     },
     {
       id: 'dev',
@@ -47,11 +47,21 @@ export default async function handler(req, res) {
         max_tokens: 220
       })
     });
+
     const data = await r.json();
+
+    if (!r.ok) {
+      return {
+        id: agent.id,
+        name: agent.name,
+        reply: `Groq Error (${r.status}): ${data?.error?.message || 'Check your API key or model.'}`
+      };
+    }
+
     return {
       id: agent.id,
       name: agent.name,
-      reply: data?.choices?.[0]?.message?.content?.trim() || 'Reply nahi aaya, phir try karo.'
+      reply: data?.choices?.[0]?.message?.content?.trim() || 'No reply received. Try again.'
     };
   }
 
@@ -59,6 +69,6 @@ export default async function handler(req, res) {
     const results = await Promise.all(selected.map(askGroq));
     return res.status(200).json({ results });
   } catch (err) {
-    return res.status(500).json({ error: 'Groq connection issue.' });
+    return res.status(500).json({ error: `Connection issue: ${err.message}` });
   }
 }
