@@ -37,7 +37,7 @@
     .shell {
       max-width: 680px;
       margin: 0 auto;
-      padding: 18px 16px 40px;
+      padding: 18px 16px 32px;
     }
 
     header {
@@ -49,11 +49,7 @@
       margin-bottom: 16px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-    }
+    .brand { display: flex; align-items: center; gap: 11px; }
 
     .brand-icon {
       width: 34px;
@@ -66,18 +62,8 @@
       place-items: center;
     }
 
-    .brand-text h1 {
-      font-size: 1.05rem;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-    }
-
-    .brand-text span {
-      display: block;
-      font-size: 0.72rem;
-      color: var(--muted);
-      margin-top: 1px;
-    }
+    .brand-text h1 { font-size: 1.05rem; font-weight: 600; letter-spacing: -0.02em; }
+    .brand-text span { display: block; font-size: 0.72rem; color: var(--muted); margin-top: 1px; }
 
     .pill {
       font-size: 0.68rem;
@@ -163,11 +149,7 @@
       font-weight: 600;
     }
 
-    .head-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .head-actions { display: flex; align-items: center; gap: 6px; }
 
     .mini-btn {
       background: var(--panel-elev);
@@ -181,35 +163,21 @@
       cursor: pointer;
     }
 
-    .mini-btn:hover {
-      color: var(--text);
-      border-color: var(--line-strong);
-    }
+    .mini-btn:hover { color: var(--text); border-color: var(--line-strong); }
 
-    .badge {
-      font-size: 0.68rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
+    .badge { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
     .badge-warn { color: var(--warn); }
     .badge-ok { color: var(--ok); }
 
     .chat-layout {
       display: flex;
       flex-direction: column;
-      height: calc(100vh - 205px);
-      min-height: 430px;
-      max-height: 660px;
+      height: calc(100vh - 235px);
+      min-height: 410px;
+      max-height: 640px;
     }
 
-    .agent-strip {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
+    .agent-strip { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
 
     .agent-tag {
       display: inline-flex;
@@ -250,20 +218,8 @@
       word-break: break-word;
     }
 
-    .msg-user {
-      align-self: flex-end;
-      max-width: 82%;
-      background: var(--accent);
-      color: #050507;
-      font-weight: 500;
-    }
-
-    .msg-agent {
-      align-self: flex-start;
-      width: 100%;
-      background: var(--panel-elev);
-      border: 1px solid var(--line);
-    }
+    .msg-user { align-self: flex-end; max-width: 82%; background: var(--accent); color: #050507; font-weight: 500; }
+    .msg-agent { align-self: flex-start; width: 100%; background: var(--panel-elev); border: 1px solid var(--line); }
 
     .agent-label {
       display: flex;
@@ -318,12 +274,7 @@
       font-size: 0.8em;
     }
 
-    .quick-row {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
+    .quick-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
 
     .chip {
       background: var(--panel);
@@ -335,15 +286,8 @@
       cursor: pointer;
     }
 
-    .chip:hover {
-      color: var(--text);
-      border-color: var(--line-strong);
-    }
-
-    .composer {
-      display: flex;
-      gap: 8px;
-    }
+    .chip:hover { color: var(--text); border-color: var(--line-strong); }
+    .composer { display: flex; gap: 8px; }
 
     input {
       width: 100%;
@@ -373,19 +317,8 @@
     button.primary:active { opacity: 0.85; }
     button.full { width: 100%; }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.74rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    label { display: block; font-size: 0.74rem; color: var(--muted); margin-bottom: 6px; }
 
     .kv {
       display: flex;
@@ -398,18 +331,9 @@
 
     .kv:last-child { border-bottom: none; }
     .kv span:first-child { color: var(--muted); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; }
 
-    .mono {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.78rem;
-    }
-
-    .code-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-    }
+    .code-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
 
     .copy-btn {
       background: var(--panel-elev);
@@ -434,17 +358,8 @@
       margin-bottom: 8px;
     }
 
-    .note {
-      font-size: 0.78rem;
-      color: var(--muted);
-      line-height: 1.45;
-    }
-
-    .quiz-q {
-      font-size: 0.94rem;
-      line-height: 1.45;
-      margin-bottom: 14px;
-    }
+    .note { font-size: 0.78rem; color: var(--muted); line-height: 1.45; }
+    .quiz-q { font-size: 0.94rem; line-height: 1.45; margin-bottom: 14px; }
 
     .quiz-opt {
       width: 100%;
@@ -474,28 +389,33 @@
       font-size: 0.82rem;
     }
 
-    .lb-left {
+    .lb-left { display: flex; align-items: center; gap: 10px; }
+    .lb-rank { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); font-size: 0.74rem; width: 22px; }
+    .lb-meta { font-size: 0.72rem; color: var(--muted); }
+    .lb-score { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ok); font-weight: 600; }
+
+    .site-footer {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 10px;
-    }
-
-    .lb-rank {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      color: var(--muted);
-      font-size: 0.74rem;
-      width: 22px;
-    }
-
-    .lb-meta {
       font-size: 0.72rem;
       color: var(--muted);
     }
 
-    .lb-score {
+    .visit-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: var(--text);
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      color: var(--ok);
-      font-weight: 600;
+      font-size: 0.7rem;
     }
   </style>
 </head>
@@ -566,9 +486,7 @@
 
     <section id="view-sim" class="view">
       <div class="card card-featured">
-        <div class="section-head">
-          <h2>Transfer Parameters</h2>
-        </div>
+        <div class="section-head"><h2>Transfer Parameters</h2></div>
         <div class="grid-2">
           <div>
             <label for="simAmt">Amount (DUST)</label>
@@ -674,11 +592,14 @@ export ledger count: Counter;</pre>
             <button class="mini-btn" onclick="clearLeaderboard()">Reset</button>
           </div>
         </div>
-        <div id="lbList">
-          <p class="note">No scores recorded yet. Be the first to play.</p>
-        </div>
+        <div id="lbList"><p class="note">No scores recorded yet. Be the first to play.</p></div>
       </div>
     </section>
+
+    <footer class="site-footer">
+      <span>Midnight Sandbox</span>
+      <span class="visit-pill"><span class="dot"></span><span id="visitCount">...</span> visits</span>
+    </footer>
   </div>
 
   <script>
@@ -706,18 +627,14 @@ export ledger count: Counter;</pre>
     }
 
     function escapeHtml(str) {
-      return str
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
     function formatReply(text) {
       let safe = escapeHtml(text);
       safe = safe.replace(/```(\w+)?\n([\s\S]*?)```/g, (_, lang, code) => {
         const label = lang || 'code';
-        const cleanCode = code.trim();
-        return `<div class="code-wrap"><div class="code-bar"><span>${label}</span><button class="copy-btn" onclick="copyBox(this)">Copy</button></div><pre><code>${cleanCode}</code></pre></div>`;
+        return `<div class="code-wrap"><div class="code-bar"><span>${label}</span><button class="copy-btn" onclick="copyBox(this)">Copy</button></div><pre><code>${code.trim()}</code></pre></div>`;
       });
       safe = safe.replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>');
       safe = safe.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
@@ -743,11 +660,8 @@ export ledger count: Counter;</pre>
         div.appendChild(lbl);
       }
       const body = document.createElement('div');
-      if (type === 'user') {
-        body.textContent = text;
-      } else {
-        body.innerHTML = formatReply(text);
-      }
+      if (type === 'user') body.textContent = text;
+      else body.innerHTML = formatReply(text);
       div.appendChild(body);
       log.appendChild(div);
       log.scrollTop = log.scrollHeight;
@@ -755,8 +669,7 @@ export ledger count: Counter;</pre>
     }
 
     function clearChat() {
-      const log = document.getElementById('chatLog');
-      log.innerHTML = '';
+      document.getElementById('chatLog').innerHTML = '';
       addBubble('Chat cleared. Select All or pick a single agent above.', 'agent', 'System');
     }
 
@@ -794,13 +707,11 @@ export ledger count: Counter;</pre>
         pending.remove();
 
         if (data.results && data.results.length > 0) {
-          data.results.forEach(item => {
-            addBubble(item.reply, 'agent', item.name);
-          });
+          data.results.forEach(item => addBubble(item.reply, 'agent', item.name));
         } else {
           addBubble(data.error || 'No response received. Check your API configuration.', 'agent', 'Error');
         }
-      } catch (e) {
+      } catch {
         pending.remove();
         addBubble('Could not reach /api/chat. Verify Vercel deployment and GROQ_API_KEY.', 'agent', 'Connection Error');
       }
@@ -811,94 +722,36 @@ export ledger count: Counter;</pre>
       const to = document.getElementById('simTo').value.trim() || 'Adil';
       document.getElementById('pubAmt').textContent = `${amt} DUST`;
       document.getElementById('pubTo').textContent = to;
-      const hash = Math.random().toString(16).slice(2, 8);
-      document.getElementById('zkProof').textContent = `verified (${hash})`;
+      document.getElementById('zkProof').textContent = `verified (${Math.random().toString(16).slice(2, 8)})`;
     }
 
     function copySnippet(id, btn) {
-      const content = document.getElementById(id).innerText;
-      navigator.clipboard.writeText(content).then(() => {
+      navigator.clipboard.writeText(document.getElementById(id).innerText).then(() => {
         btn.textContent = 'Copied';
         setTimeout(() => (btn.textContent = 'Copy'), 1200);
       });
     }
 
     const quizData = [
-      {
-        q: 'Which language is used to write smart contracts on Midnight Network?',
-        opts: ['Solidity', 'Compact', 'Vyper'],
-        ans: 1,
-        note: 'Compact is Midnight’s dedicated language for privacy-preserving smart contracts.'
-      },
-      {
-        q: 'What is the primary role of DUST on Midnight?',
-        opts: ['Transaction fuel / shielded resource', 'NFT metadata storage', 'Governance voting only'],
-        ans: 0,
-        note: 'DUST powers transactions on Midnight while preserving privacy.'
-      },
-      {
-        q: 'Where does private witness data remain?',
-        opts: ['On the public block explorer', 'On the user’s local device', 'In an unencrypted mempool'],
-        ans: 1,
-        note: 'Witnesses stay local; only the resulting zero-knowledge proof goes on-chain.'
-      },
-      {
-        q: 'What does a zero-knowledge proof guarantee?',
-        opts: ['A statement is valid without revealing the underlying secret', 'All state is erased after execution', 'Private keys are shared with validators'],
-        ans: 0,
-        note: 'Verifiers confirm validity without learning private input values.'
-      },
-      {
-        q: 'Which core principle defines Midnight Network’s data model?',
-        opts: ['Everything public by default', 'Rational / selective privacy', 'No smart contracts allowed'],
-        ans: 1,
-        note: 'Midnight lets apps choose what stays private and what is selectively disclosed.'
-      },
-      {
-        q: 'In Compact, what keyword declares on-chain contract state?',
-        opts: ['ledger', 'window', 'console'],
-        ans: 0,
-        note: 'The ledger keyword defines public/on-chain state variables in Compact.'
-      },
-      {
-        q: 'In Compact, what keyword defines a callable zero-knowledge function?',
-        opts: ['circuit', 'route', 'render'],
-        ans: 0,
-        note: 'Circuits execute logic and produce ZK proofs without leaking private inputs.'
-      },
-      {
-        q: 'What is the risk of returning a raw witness value into public ledger state?',
-        opts: ['Faster block times', 'Unintended private data leak', 'Automatic encryption'],
-        ans: 1,
-        note: 'Writing private witness values directly to public state exposes them on-chain.'
-      },
-      {
-        q: 'What is selective disclosure in Midnight?',
-        opts: ['Sharing only required proofs with authorized parties', 'Publishing full transaction history to everyone', 'Deleting wallet seed phrases'],
-        ans: 0,
-        note: 'Users can prove compliance or facts to auditors without exposing unrelated data.'
-      },
-      {
-        q: 'Which ecosystem is Midnight closely connected to as a partner chain?',
-        opts: ['Cardano', 'Dogecoin', 'Litecoin'],
-        ans: 0,
-        note: 'Midnight is developed as a data-protection partner chain in the Cardano ecosystem.'
-      }
+      { q: 'Which language is used to write smart contracts on Midnight Network?', opts: ['Solidity', 'Compact', 'Vyper'], ans: 1, note: 'Compact is Midnight’s dedicated language for privacy-preserving smart contracts.' },
+      { q: 'What is the primary role of DUST on Midnight?', opts: ['Transaction fuel / shielded resource', 'NFT metadata storage', 'Governance voting only'], ans: 0, note: 'DUST powers transactions on Midnight while preserving privacy.' },
+      { q: 'Where does private witness data remain?', opts: ['On the public block explorer', 'On the user’s local device', 'In an unencrypted mempool'], ans: 1, note: 'Witnesses stay local; only the resulting zero-knowledge proof goes on-chain.' },
+      { q: 'What does a zero-knowledge proof guarantee?', opts: ['A statement is valid without revealing the underlying secret', 'All state is erased after execution', 'Private keys are shared with validators'], ans: 0, note: 'Verifiers confirm validity without learning private input values.' },
+      { q: 'Which core principle defines Midnight Network’s data model?', opts: ['Everything public by default', 'Rational / selective privacy', 'No smart contracts allowed'], ans: 1, note: 'Midnight lets apps choose what stays private and what is selectively disclosed.' },
+      { q: 'In Compact, what keyword declares on-chain contract state?', opts: ['ledger', 'window', 'console'], ans: 0, note: 'The ledger keyword defines public/on-chain state variables in Compact.' },
+      { q: 'In Compact, what keyword defines a callable zero-knowledge function?', opts: ['circuit', 'route', 'render'], ans: 0, note: 'Circuits execute logic and produce ZK proofs without leaking private inputs.' },
+      { q: 'What is the risk of returning a raw witness value into public ledger state?', opts: ['Faster block times', 'Unintended private data leak', 'Automatic encryption'], ans: 1, note: 'Writing private witness values directly to public state exposes them on-chain.' },
+      { q: 'What is selective disclosure in Midnight?', opts: ['Sharing only required proofs with authorized parties', 'Publishing full transaction history to everyone', 'Deleting wallet seed phrases'], ans: 0, note: 'Users can prove compliance or facts to auditors without exposing unrelated data.' },
+      { q: 'Which ecosystem is Midnight closely connected to as a partner chain?', opts: ['Cardano', 'Dogecoin', 'Litecoin'], ans: 0, note: 'Midnight is developed as a data-protection partner chain in the Cardano ecosystem.' }
     ];
 
     const LB_KEY = 'midnight_sandbox_quiz_lb';
-    let qIdx = 0;
-    let score = 0;
-    let locked = false;
-    let currentPlayer = 'Player';
+    let qIdx = 0, score = 0, locked = false, currentPlayer = 'Player';
 
     function startQuiz() {
       const inp = document.getElementById('playerName');
       const name = inp.value.trim();
-      if (!name) {
-        inp.focus();
-        return;
-      }
+      if (!name) { inp.focus(); return; }
       currentPlayer = name.slice(0, 24);
       qIdx = 0;
       score = 0;
@@ -915,7 +768,6 @@ export ledger count: Counter;</pre>
       document.getElementById('qText').textContent = item.q;
       document.getElementById('qNote').textContent = '';
       document.getElementById('qNext').style.display = 'none';
-
       const container = document.getElementById('qOptions');
       container.innerHTML = '';
       item.opts.forEach((opt, i) => {
@@ -932,13 +784,8 @@ export ledger count: Counter;</pre>
       locked = true;
       const item = quizData[qIdx];
       const buttons = document.querySelectorAll('.quiz-opt');
-      if (i === item.ans) {
-        score++;
-        btn.classList.add('correct');
-      } else {
-        btn.classList.add('wrong');
-        buttons[item.ans].classList.add('correct');
-      }
+      if (i === item.ans) { score++; btn.classList.add('correct'); }
+      else { btn.classList.add('wrong'); buttons[item.ans].classList.add('correct'); }
       document.getElementById('qScore').textContent = `Score: ${score}`;
       document.getElementById('qNote').textContent = item.note;
       const next = document.getElementById('qNext');
@@ -960,21 +807,12 @@ export ledger count: Counter;</pre>
     }
 
     function getLB() {
-      try {
-        return JSON.parse(localStorage.getItem(LB_KEY) || '[]');
-      } catch {
-        return [];
-      }
+      try { return JSON.parse(localStorage.getItem(LB_KEY) || '[]'); } catch { return []; }
     }
 
     function saveScore(name, s, total) {
       const list = getLB();
-      list.push({
-        name,
-        score: s,
-        total,
-        date: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })
-      });
+      list.push({ name, score: s, total, date: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) });
       list.sort((a, b) => b.score - a.score);
       localStorage.setItem(LB_KEY, JSON.stringify(list));
     }
@@ -986,15 +824,12 @@ export ledger count: Counter;</pre>
 
     function renderLeaderboard() {
       const list = getLB();
-      const countEl = document.getElementById('playerCount');
+      document.getElementById('playerCount').textContent = `${list.length} ${list.length === 1 ? 'Player' : 'Players'}`;
       const wrap = document.getElementById('lbList');
-      countEl.textContent = `${list.length} ${list.length === 1 ? 'Player' : 'Players'}`;
-
       if (list.length === 0) {
         wrap.innerHTML = '<p class="note">No scores recorded yet. Be the first to play.</p>';
         return;
       }
-
       wrap.innerHTML = list.map((row, idx) => `
         <div class="lb-row">
           <div class="lb-left">
@@ -1009,7 +844,23 @@ export ledger count: Counter;</pre>
       `).join('');
     }
 
+    async function loadVisitorCount() {
+      const el = document.getElementById('visitCount');
+      try {
+        const res = await fetch('https://api.counterapi.dev/v1/meliodic7-midnight-sandbox/visits/up');
+        const data = await res.json();
+        if (typeof data.count === 'number') {
+          el.textContent = data.count.toLocaleString('en-IN');
+          return;
+        }
+      } catch {}
+      const local = Number(localStorage.getItem('ms_visits') || '0') + 1;
+      localStorage.setItem('ms_visits', String(local));
+      el.textContent = local.toLocaleString('en-IN');
+    }
+
     renderLeaderboard();
+    loadVisitorCount();
   </script>
 </body>
 </html>
