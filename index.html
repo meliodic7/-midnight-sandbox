@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%230a0a0a'/%3E%3Ccircle cx='200' cy='200' r='112' fill='none' stroke='%23fff' stroke-width='24'/%3E%3Cg fill='%23fff'%3E%3Crect x='189' y='115' width='23' height='23'/%3E%3Crect x='189' y='152' width='23' height='23'/%3E%3Crect x='189' y='189' width='23' height='23'/%3E%3C/g%3E%3C/svg%3E" />
   <title>Midnight Sandbox</title>
   <style>
     :root {
@@ -231,7 +232,7 @@
       border-radius: 10px;
       font-size: 0.86rem;
       line-height: 1.5;
-      white-space: pre-wrap;
+      white-space: normal;
       word-break: break-word;
     }
 
@@ -454,6 +455,55 @@
     .card, .msg, .tabs, .quiz-opt, pre { border-radius: 6px; }
     .pill, .agent-tag, .chip { border-radius: 4px; }
     .section-head h2 { letter-spacing: 0.12em; }
+
+    .msg > div:not(.agent-label) { white-space: pre-wrap; }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(1.2px 1.2px at 8% 12%, rgba(232,217,176,.7), transparent),
+        radial-gradient(1px 1px at 22% 34%, rgba(233,228,216,.5), transparent),
+        radial-gradient(1.4px 1.4px at 38% 8%, rgba(232,217,176,.6), transparent),
+        radial-gradient(1px 1px at 52% 26%, rgba(233,228,216,.45), transparent),
+        radial-gradient(1.2px 1.2px at 67% 14%, rgba(232,217,176,.6), transparent),
+        radial-gradient(1px 1px at 82% 30%, rgba(233,228,216,.5), transparent),
+        radial-gradient(1.3px 1.3px at 93% 9%, rgba(232,217,176,.65), transparent),
+        radial-gradient(1px 1px at 14% 58%, rgba(233,228,216,.4), transparent),
+        radial-gradient(1.2px 1.2px at 46% 72%, rgba(232,217,176,.5), transparent),
+        radial-gradient(1px 1px at 74% 66%, rgba(233,228,216,.45), transparent),
+        radial-gradient(1.3px 1.3px at 90% 82%, rgba(232,217,176,.55), transparent),
+        radial-gradient(1px 1px at 28% 92%, rgba(233,228,216,.4), transparent),
+        radial-gradient(1.2px 1.2px at 60% 96%, rgba(232,217,176,.5), transparent);
+      animation: twinkle 7s ease-in-out infinite alternate;
+    }
+    @keyframes twinkle { from { opacity: .4; } to { opacity: .9; } }
+    .shell { position: relative; z-index: 1; }
+
+    .chat-log {
+      background-image:
+        radial-gradient(1.2px 1.2px at 10% 70%, rgba(232,217,176,.55), transparent),
+        radial-gradient(1px 1px at 30% 82%, rgba(233,228,216,.4), transparent),
+        radial-gradient(1.3px 1.3px at 52% 64%, rgba(232,217,176,.5), transparent),
+        radial-gradient(1px 1px at 70% 88%, rgba(233,228,216,.4), transparent),
+        radial-gradient(1.2px 1.2px at 88% 72%, rgba(232,217,176,.5), transparent),
+        radial-gradient(1px 1px at 20% 96%, rgba(233,228,216,.35), transparent),
+        radial-gradient(1.2px 1.2px at 80% 54%, rgba(232,217,176,.45), transparent);
+      background-repeat: no-repeat;
+    }
+    @media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
+
+    .pill { color: var(--muted); border-color: var(--line-strong); background: transparent; }
+    .pill .dot { background: var(--muted); }
+    .pill.on { color: var(--ok); border-color: rgba(127, 174, 140, 0.35); background: rgba(127, 174, 140, 0.08); }
+    .pill.on .dot { background: var(--ok); }
+    .pill.warn { color: var(--warn); border-color: rgba(212, 163, 90, 0.35); background: rgba(212, 163, 90, 0.08); }
+    .pill.warn .dot { background: var(--warn); }
+    .pill.off { color: var(--err); border-color: rgba(196, 103, 93, 0.35); background: rgba(196, 103, 93, 0.08); }
+    .pill.off .dot { background: var(--err); }
   </style>
 </head>
 <body>
@@ -461,10 +511,11 @@
     <header>
       <div class="brand">
         <div class="brand-icon" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="12" cy="12" r="9.5" stroke="#e8d9b0" stroke-width="1.6"/>
-            <path d="M12 2.5C15.5 5 17 8.4 17 12C17 15.6 15.5 19 12 21.5C8.5 19 7 15.6 7 12C7 8.4 8.5 5 12 2.5Z" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="1.4"/>
-            <path d="M12 6.5A5.5 5.5 0 0 1 12 17.5A3.8 3.8 0 0 0 12 6.5Z" fill="#FFFFFF"/>
+          <svg width="20" height="20" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Midnight">
+            <circle cx="200" cy="200" r="112" stroke="#FFFFFF" stroke-width="24"/>
+            <rect x="189" y="115" width="23" height="23" fill="#FFFFFF"/>
+            <rect x="189" y="152" width="23" height="23" fill="#FFFFFF"/>
+            <rect x="189" y="189" width="23" height="23" fill="#FFFFFF"/>
           </svg>
         </div>
         <div class="brand-text">
@@ -472,7 +523,7 @@
           <span>Multi-Agent Privacy Workspace</span>
         </div>
       </div>
-      <div class="pill"><span class="dot"></span>Online</div>
+      <div class="pill" id="statusPill" role="status" aria-live="polite"><span class="dot"></span><span id="statusText">Checking</span></div>
     </header>
 
     <div class="tabs">
@@ -695,7 +746,7 @@ export ledger count: Counter;</pre>
     </section>
 
     <footer class="site-footer">
-      <span>Midnight Sandbox</span>
+      <span>Midnight Sandbox &middot; by <a href="https://x.com/adilashrafiam" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--line-strong);">@adilashrafiam</a></span>
       <span class="visit-pill"><span class="dot"></span><span id="visitCount">...</span> visits</span>
     </footer>
   </div>
@@ -820,13 +871,16 @@ export ledger count: Counter;</pre>
         const data = await res.json();
         pending.remove();
 
-        if (data.results && data.results.length > 0) {
+        if (res.ok && data.results && data.results.length > 0) {
+          setStatus('on');
           data.results.forEach(item => addBubble(item.reply, 'agent', item.name));
         } else {
+          setStatus('warn');
           addBubble(data.error || 'No response received. Check your API configuration.', 'agent', 'Error');
         }
       } catch {
         pending.remove();
+        setStatus(navigator.onLine ? 'warn' : 'off');
         addBubble('Could not reach /api/chat. Verify Vercel deployment and GROQ_API_KEY.', 'agent', 'Connection Error');
       }
     }
@@ -1047,6 +1101,32 @@ export circuit ${fnName}(): [] {
       localStorage.setItem('ms_visits', String(local));
       el.textContent = local.toLocaleString('en-IN');
     }
+
+    const STATUS_LABELS = { on: 'Online', warn: 'API Error', off: 'Offline', check: 'Checking' };
+    function setStatus(state) {
+      const pill = document.getElementById('statusPill');
+      const text = document.getElementById('statusText');
+      if (!pill || !text) return;
+      pill.className = 'pill ' + (state === 'check' ? '' : state);
+      text.textContent = STATUS_LABELS[state] || 'Checking';
+    }
+    async function checkStatus() {
+      if (!navigator.onLine) { setStatus('off'); return; }
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 6000);
+      try {
+        await fetch('/api/chat', { method: 'GET', cache: 'no-store', signal: ctrl.signal });
+        setStatus('on');
+      } catch {
+        setStatus('off');
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+    window.addEventListener('online', checkStatus);
+    window.addEventListener('offline', () => setStatus('off'));
+    setInterval(() => { if (!document.hidden) checkStatus(); }, 60000);
+    checkStatus();
 
     buildCompact();
     renderLeaderboard();
