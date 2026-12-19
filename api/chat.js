@@ -47,7 +47,8 @@
           { role: 'user', content: message }
         ],
         temperature: 0.4,
-        max_tokens: 700
+        max_tokens: 500,
+        reasoning_effort: 'low'
       })
     });
 
