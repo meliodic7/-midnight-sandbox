@@ -3,128 +3,288 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Midnight Privacy Lab</title>
+  <title>Midnight Sandbox</title>
   <style>
     :root {
-      --bg: #070709;
-      --surface: #111115;
-      --surface-2: #18181f;
-      --border: #262630;
-      --text: #f4f4f6;
-      --muted: #9a9aa6;
+      --bg: #020203;
+      --panel: #09090d;
+      --panel-elev: #0f0f16;
+      --line: rgba(255, 255, 255, 0.1);
+      --line-strong: rgba(255, 255, 255, 0.28);
+      --text: #f5f5f7;
+      --muted: #8b8b99;
       --accent: #ffffff;
-      --accent-soft: rgba(255, 255, 255, 0.08);
       --ok: #34d399;
       --warn: #f59e0b;
+      --err: #f87171;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
     }
 
     body {
-      background: var(--bg);
+      background:
+        radial-gradient(600px 300px at 50% -80px, rgba(255, 255, 255, 0.13), transparent 70%),
+        var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 84px;
     }
 
-    .app {
-      max-width: 520px;
+    .shell {
+      max-width: 680px;
       margin: 0 auto;
-      padding: 16px;
+      padding: 18px 16px 40px;
     }
 
     header {
-      padding: 8px 0 18px;
-      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
       margin-bottom: 16px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      gap: 11px;
     }
 
-    .brand h1 {
-      font-size: 1.25rem;
-      font-weight: 700;
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--panel-elev);
+      border: 1px solid var(--line-strong);
+      box-shadow: 0 0 18px rgba(255, 255, 255, 0.14);
+      display: grid;
+      place-items: center;
+    }
+
+    .brand-text h1 {
+      font-size: 1.05rem;
+      font-weight: 600;
       letter-spacing: -0.02em;
     }
 
-    .tag {
-      font-size: 0.7rem;
+    .brand-text span {
+      display: block;
+      font-size: 0.72rem;
       color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 3px 8px;
+      margin-top: 1px;
+    }
+
+    .pill {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ok);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      background: rgba(52, 211, 153, 0.08);
+      padding: 4px 10px;
       border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .sub {
-      font-size: 0.85rem;
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 8px var(--ok);
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 5px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
       color: var(--muted);
-      margin-top: 4px;
+      padding: 9px 6px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
     }
 
-    .panel {
+    .tab-btn.active {
+      background: var(--panel-elev);
+      border-color: var(--line-strong);
+      color: var(--text);
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.06);
+    }
+
+    .view {
       display: none;
     }
 
-    .panel.active {
+    .view.active {
       display: block;
     }
 
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: var(--panel);
+      border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 14px;
+      padding: 16px;
       margin-bottom: 12px;
     }
 
-    .card-title {
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      margin-bottom: 10px;
+    .card-featured {
+      border-color: var(--line-strong);
+      box-shadow: 0 0 28px rgba(255, 255, 255, 0.04);
+    }
+
+    .section-head {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
     }
 
-    .status-public {
-      color: var(--warn);
-      font-weight: 600;
+    .section-head h2 {
       font-size: 0.75rem;
-    }
-
-    .status-private {
-      color: var(--ok);
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--muted);
       font-weight: 600;
-      font-size: 0.75rem;
     }
 
-    label {
-      display: block;
-      font-size: 0.8rem;
+    .badge {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .badge-warn { color: var(--warn); }
+    .badge-ok { color: var(--ok); }
+
+    .chat-layout {
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - 205px);
+      min-height: 400px;
+      max-height: 620px;
+    }
+
+    .agent-strip {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .agent-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      color: var(--text);
+      background: var(--panel-elev);
+      border: 1px solid var(--line);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .chat-log {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-right: 4px;
+      margin-bottom: 12px;
+    }
+
+    .msg {
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .msg-user {
+      align-self: flex-end;
+      max-width: 82%;
+      background: var(--accent);
+      color: #050507;
+      font-weight: 500;
+    }
+
+    .msg-agent {
+      align-self: flex-start;
+      width: 100%;
+      background: var(--panel-elev);
+      border: 1px solid var(--line);
+    }
+
+    .agent-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
       color: var(--muted);
       margin-bottom: 6px;
+      font-weight: 600;
     }
 
-    input, select {
-      width: 100%;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 0.9rem;
+    .quick-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
       margin-bottom: 10px;
+    }
+
+    .chip {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.74rem;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .chip:hover {
+      color: var(--text);
+      border-color: var(--line-strong);
+    }
+
+    .composer {
+      display: flex;
+      gap: 8px;
+    }
+
+    input {
+      width: 100%;
+      background: #040406;
+      border: 1px solid var(--line);
+      color: var(--text);
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-size: 0.88rem;
       outline: none;
     }
 
@@ -132,47 +292,47 @@
       border-color: var(--accent);
     }
 
-    .row {
-      display: flex;
-      gap: 10px;
-    }
-
-    .row > div {
-      flex: 1;
-    }
-
     button.primary {
-      width: 100%;
       background: var(--accent);
       color: #000;
       border: none;
-      padding: 11px;
+      padding: 11px 18px;
       border-radius: 10px;
+      font-size: 0.86rem;
       font-weight: 600;
-      font-size: 0.9rem;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     button.primary:active {
       opacity: 0.85;
     }
 
-    button.copy-btn {
-      background: var(--accent-soft);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 0.75rem;
-      cursor: pointer;
+    button.full {
+      width: 100%;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-bottom: 6px;
     }
 
     .kv {
       display: flex;
       justify-content: space-between;
-      padding: 6px 0;
-      border-bottom: 1px solid #1d1d24;
-      font-size: 0.86rem;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.84rem;
     }
 
     .kv:last-child {
@@ -185,39 +345,61 @@
 
     .mono {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
+    }
+
+    .code-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .copy-btn {
+      background: var(--panel-elev);
+      color: var(--text);
+      border: 1px solid var(--line);
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: 0.72rem;
+      cursor: pointer;
     }
 
     pre {
-      background: #0a0a0d;
-      border: 1px solid var(--border);
+      background: #030305;
+      border: 1px solid var(--line);
       border-radius: 10px;
       padding: 12px;
       overflow-x: auto;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.8rem;
-      line-height: 1.5;
-      color: #e4e4ec;
+      font-size: 0.78rem;
+      line-height: 1.55;
+      color: #e6e6ef;
       margin-bottom: 8px;
     }
 
     .note {
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       color: var(--muted);
       line-height: 1.45;
     }
 
+    .quiz-q {
+      font-size: 0.94rem;
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+
     .quiz-opt {
-      display: block;
       width: 100%;
       text-align: left;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
+      background: #050508;
+      border: 1px solid var(--line);
       color: var(--text);
-      padding: 11px 12px;
+      padding: 12px 13px;
       border-radius: 10px;
       margin-bottom: 8px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       cursor: pointer;
     }
 
@@ -227,387 +409,321 @@
     }
 
     .quiz-opt.wrong {
-      border-color: #ef4444;
-      color: #f87171;
-    }
-
-    .chat-box {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-height: 55vh;
-      overflow-y: auto;
-      padding-bottom: 10px;
-    }
-
-    .msg {
-      max-width: 85%;
-      padding: 10px 12px;
-      border-radius: 12px;
-      font-size: 0.88rem;
-      line-height: 1.45;
-    }
-
-    .msg.bot {
-      align-self: flex-start;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-    }
-
-    .msg.user {
-      align-self: flex-end;
-      background: var(--accent);
-      color: #000;
-      font-weight: 500;
-    }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin: 10px 0;
-    }
-
-    .chip {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 6px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      cursor: pointer;
-    }
-
-    .chat-input {
-      display: flex;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .chat-input input {
-      margin-bottom: 0;
-    }
-
-    .chat-input button {
-      width: auto;
-      padding: 0 16px;
-    }
-
-    nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(11, 11, 14, 0.95);
-      backdrop-filter: blur(8px);
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: center;
-    }
-
-    .nav-inner {
-      width: 100%;
-      max-width: 520px;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-    }
-
-    .nav-btn {
-      background: none;
-      border: none;
-      color: var(--muted);
-      padding: 14px 4px;
-      font-size: 0.78rem;
-      font-weight: 500;
-      cursor: pointer;
-    }
-
-    .nav-btn.active {
-      color: var(--accent);
-      border-top: 2px solid var(--accent);
+      border-color: var(--err);
+      color: var(--err);
     }
   </style>
 </head>
 <body>
-  <div class="app">
+  <div class="shell">
     <header>
       <div class="brand">
-        <h1>Midnight Privacy Lab</h1>
-        <span class="tag">Simulation</span>
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="7" width="16" height="12" rx="3" />
+            <line x1="12" y1="3" x2="12" y2="7" />
+            <circle cx="9.5" cy="13" r="1.2" fill="white" />
+            <circle cx="14.5" cy="13" r="1.2" fill="white" />
+            <line x1="9" y1="16.5" x2="15" y2="16.5" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Midnight Sandbox</h1>
+          <span>Multi-Agent Privacy Workspace</span>
+        </div>
       </div>
-      <p class="sub">See how private state &amp; ZK proofs feel in practice.</p>
+      <div class="pill"><span class="dot"></span>Online</div>
     </header>
 
-    <section id="tab-sim" class="panel active">
-      <div class="card">
-        <div class="card-title">Test Transfer</div>
-        <div class="row">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchView('view-agents', this)">Agents</button>
+      <button class="tab-btn" onclick="switchView('view-sim', this)">Simulator</button>
+      <button class="tab-btn" onclick="switchView('view-compact', this)">Compact</button>
+      <button class="tab-btn" onclick="switchView('view-quiz', this)">Quiz</button>
+    </div>
+
+    <section id="view-agents" class="view active">
+      <div class="card card-featured chat-layout">
+        <div class="section-head">
+          <h2>Live Agent Desk</h2>
+          <span class="badge badge-ok">3 Active</span>
+        </div>
+
+        <div class="agent-strip">
+          <span class="agent-tag">Nyx</span>
+          <span class="agent-tag">Compact Dev</span>
+          <span class="agent-tag">ZK Auditor</span>
+        </div>
+
+        <div class="chat-log" id="chatLog">
+          <div class="msg msg-agent">
+            <div class="agent-label">System</div>
+            Ask anything about Midnight Network, DUST, zero-knowledge proofs, or Compact contracts. Nyx, Compact Dev, and ZK Auditor will respond in parallel.
+          </div>
+        </div>
+
+        <div class="quick-row">
+          <button class="chip" onclick="quickPrompt('Explain DUST in simple terms')">What is DUST?</button>
+          <button class="chip" onclick="quickPrompt('Write a basic Compact counter contract')">Counter Contract</button>
+          <button class="chip" onclick="quickPrompt('How do witnesses protect private data?')">Witness Privacy</button>
+        </div>
+
+        <div class="composer">
+          <input id="chatInput" type="text" placeholder="Ask Nyx, Compact Dev, and ZK Auditor..." onkeydown="if(event.key==='Enter') sendPrompt()" />
+          <button class="primary" onclick="sendPrompt()">Send</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-sim" class="view">
+      <div class="card card-featured">
+        <div class="section-head">
+          <h2>Transfer Parameters</h2>
+        </div>
+        <div class="grid-2">
           <div>
-            <label for="simAmount">Amount (DUST)</label>
-            <input id="simAmount" type="number" value="50" min="1" />
+            <label for="simAmt">Amount (DUST)</label>
+            <input id="simAmt" type="number" value="50" min="1" />
           </div>
           <div>
             <label for="simTo">Recipient</label>
             <input id="simTo" type="text" value="Adil" />
           </div>
         </div>
-        <button class="primary" onclick="runSim()">Simulate Transaction</button>
+        <button class="primary full" onclick="simulateTx()">Run Simulation</button>
       </div>
 
-      <div class="card">
-        <div class="card-title">
-          <span>Public Blockchain</span>
-          <span class="status-public">Exposed</span>
+      <div class="grid-2">
+        <div class="card">
+          <div class="section-head">
+            <h2>Public Chain</h2>
+            <span class="badge badge-warn">Exposed</span>
+          </div>
+          <div class="kv"><span>Sender</span><span class="mono">0x7B8...42F</span></div>
+          <div class="kv"><span>Amount</span><span class="mono" id="pubAmt">50 DUST</span></div>
+          <div class="kv"><span>Recipient</span><span class="mono" id="pubTo">Adil</span></div>
+          <div class="kv"><span>Visibility</span><span>Public</span></div>
         </div>
-        <div class="kv"><span>Sender</span><span class="mono" id="pubSender">0x7B8...42F</span></div>
-        <div class="kv"><span>Amount</span><span class="mono" id="pubAmt">50 DUST</span></div>
-        <div class="kv"><span>Recipient</span><span class="mono" id="pubTo">Adil (0x4D2...19E)</span></div>
-        <div class="kv"><span>Visible to</span><span>Everyone on explorer</span></div>
-      </div>
 
-      <div class="card">
-        <div class="card-title">
-          <span>Midnight (Shielded)</span>
-          <span class="status-private">Private</span>
+        <div class="card card-featured">
+          <div class="section-head">
+            <h2>Midnight</h2>
+            <span class="badge badge-ok">Shielded</span>
+          </div>
+          <div class="kv"><span>Sender</span><span class="mono">Hidden</span></div>
+          <div class="kv"><span>Amount</span><span class="mono">Hidden</span></div>
+          <div class="kv"><span>Recipient</span><span class="mono">Shielded</span></div>
+          <div class="kv"><span>Proof</span><span class="mono" id="zkProof">valid</span></div>
         </div>
-        <div class="kv"><span>Sender</span><span class="mono">[Hidden via ZK proof]</span></div>
-        <div class="kv"><span>Amount</span><span class="mono">[Hidden]</span></div>
-        <div class="kv"><span>Recipient</span><span class="mono">[Shielded address]</span></div>
-        <div class="kv"><span>Verified</span><span class="mono" id="zkHash">zk-proof valid</span></div>
       </div>
-      <p class="note">Note: Yeh sirf educational frontend simulation hai—is par koi real on-chain transaction nahi hoti.</p>
+      <p class="note">Educational simulation only. No on-chain transaction is broadcast.</p>
     </section>
 
-    <section id="tab-compact" class="panel">
+    <section id="view-compact" class="view">
       <div class="card">
-        <div class="card-title">
-          <span>1. Private Ledger State</span>
-          <button class="copy-btn" onclick="copyCode('code1', this)">Copy</button>
+        <div class="code-head">
+          <span class="badge badge-ok">01. Ledger State</span>
+          <button class="copy-btn" onclick="copySnippet('s1', this)">Copy</button>
         </div>
-        <pre id="code1">pragma language_version >= 0.14;
+        <pre id="s1">pragma language_version >= 0.14;
 
 import CompactStandardLibrary;
 
 export ledger count: Counter;</pre>
-        <p class="note">Basic Compact contract setup jisme ek on-chain counter declare hota hai.</p>
+        <p class="note">Declares an on-chain counter inside a Compact smart contract.</p>
       </div>
 
       <div class="card">
-        <div class="card-title">
-          <span>2. Circuit Function</span>
-          <button class="copy-btn" onclick="copyCode('code2', this)">Copy</button>
+        <div class="code-head">
+          <span class="badge badge-ok">02. Circuit Function</span>
+          <button class="copy-btn" onclick="copySnippet('s2', this)">Copy</button>
         </div>
-        <pre id="code2">export circuit increment(): [] {
+        <pre id="s2">export circuit increment(): [] {
   count.increment(1);
 }</pre>
-        <p class="note">Circuit ek function hota hai jo bina private inputs leak kiye proof generate karta hai.</p>
+        <p class="note">Generates a zero-knowledge proof without revealing private inputs.</p>
       </div>
 
       <div class="card">
-        <div class="card-title">
-          <span>3. Witness (Private Input)</span>
-          <button class="copy-btn" onclick="copyCode('code3', this)">Copy</button>
+        <div class="code-head">
+          <span class="badge badge-ok">03. Private Witness</span>
+          <button class="copy-btn" onclick="copySnippet('s3', this)">Copy</button>
         </div>
-        <pre id="code3">witness secretValue(): Field;</pre>
-        <p class="note">Witness data user ke device par hi rehta hai—blockchain par sirf uska proof jaata hai.</p>
-      </div>
-    </section>
-
-    <section id="tab-quiz" class="panel">
-      <div class="card">
-        <div class="card-title">
-          <span id="quizProgress">Question 1 / 4</span>
-          <span id="quizScore">Score: 0</span>
-        </div>
-        <p id="quizQ" style="font-size: 0.96rem; margin-bottom: 14px; line-height: 1.4;"></p>
-        <div id="quizOpts"></div>
-        <p id="quizFeedback" class="note" style="margin-top: 8px;"></p>
-        <button id="quizNext" class="primary" style="margin-top: 10px; display: none;" onclick="nextQuestion()">Next</button>
+        <pre id="s3">witness secretValue(): Field;</pre>
+        <p class="note">Remains local to the user device while only the proof is verified on-chain.</p>
       </div>
     </section>
 
-    <section id="tab-chat" class="panel">
-      <div class="card">
-        <div class="card-title">
-          <span>Nyx</span>
-          <span class="status-private">Online</span>
+    <section id="view-quiz" class="view">
+      <div class="card card-featured">
+        <div class="section-head">
+          <h2 id="qProgress">Question 1 / 4</h2>
+          <span class="badge badge-ok" id="qScore">Score: 0</span>
         </div>
-        <div class="chat-box" id="chatBox">
-          <div class="msg bot">Hey. Midnight, DUST ya Compact mein kuch atka ho toh seedha puch lo. Simple bhasha mein samjha dunga.</div>
-        </div>
-        <div class="chips">
-          <button class="chip" onclick="quickAsk('DUST kya hota hai?')">DUST kya hai?</button>
-          <button class="chip" onclick="quickAsk('Compact language kya hai?')">Compact?</button>
-          <button class="chip" onclick="quickAsk('50 DUST simulate karo')">Simulate 50 DUST</button>
-        </div>
-        <div class="chat-input">
-          <input id="chatInput" type="text" placeholder="Type something..." onkeydown="if(event.key==='Enter') sendChat()" />
-          <button class="primary" onclick="sendChat()">Send</button>
-        </div>
+        <p class="quiz-q" id="qText"></p>
+        <div id="qOptions"></div>
+        <p class="note" id="qNote" style="margin-top: 8px;"></p>
+        <button class="primary full" id="qNext" style="margin-top: 12px; display: none;" onclick="nextQ()">Next Question</button>
       </div>
     </section>
   </div>
 
-  <nav>
-    <div class="nav-inner">
-      <button class="nav-btn active" onclick="openTab('tab-sim', this)">Simulator</button>
-      <button class="nav-btn" onclick="openTab('tab-compact', this)">Compact</button>
-      <button class="nav-btn" onclick="openTab('tab-quiz', this)">Quiz</button>
-      <button class="nav-btn" onclick="openTab('tab-chat', this)">Ask Nyx</button>
-    </div>
-  </nav>
-
   <script>
-    function openTab(id, btn) {
-      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    function switchView(id, btn) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       document.getElementById(id).classList.add('active');
       btn.classList.add('active');
     }
 
-    function runSim() {
-      const amt = document.getElementById('simAmount').value || '50';
-      const to = document.getElementById('simTo').value.trim() || 'Adil';
-      document.getElementById('pubAmt').textContent = `${amt} DUST`;
-      document.getElementById('pubTo').textContent = `${to} (0x4D2...19E)`;
-      const rand = Math.random().toString(16).slice(2, 8);
-      document.getElementById('zkHash').textContent = `verified (${rand})`;
+    function addBubble(text, type, labelText) {
+      const log = document.getElementById('chatLog');
+      const div = document.createElement('div');
+      div.className = `msg ${type === 'user' ? 'msg-user' : 'msg-agent'}`;
+      if (labelText) {
+        const lbl = document.createElement('div');
+        lbl.className = 'agent-label';
+        lbl.textContent = labelText;
+        div.appendChild(lbl);
+      }
+      const body = document.createElement('div');
+      body.textContent = text;
+      div.appendChild(body);
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+      return div;
     }
 
-    function copyCode(id, btn) {
-      const text = document.getElementById(id).innerText;
-      navigator.clipboard.writeText(text).then(() => {
+    function quickPrompt(text) {
+      document.getElementById('chatInput').value = text;
+      sendPrompt();
+    }
+
+    async function sendPrompt() {
+      const input = document.getElementById('chatInput');
+      const message = input.value.trim();
+      if (!message) return;
+
+      addBubble(message, 'user');
+      input.value = '';
+      const pending = addBubble('Waiting for Nyx, Compact Dev, and ZK Auditor...', 'agent', 'Processing');
+
+      try {
+        const res = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message, mode: 'all' })
+        });
+        const data = await res.json();
+        pending.remove();
+
+        if (data.results && data.results.length > 0) {
+          data.results.forEach(item => {
+            addBubble(item.reply, 'agent', item.name);
+          });
+        } else {
+          addBubble(data.error || 'No response received. Check your API configuration.', 'agent', 'Error');
+        }
+      } catch (e) {
+        pending.remove();
+        addBubble('Could not reach /api/chat. Verify Vercel deployment and GROQ_API_KEY.', 'agent', 'Connection Error');
+      }
+    }
+
+    function simulateTx() {
+      const amt = document.getElementById('simAmt').value || '50';
+      const to = document.getElementById('simTo').value.trim() || 'Adil';
+      document.getElementById('pubAmt').textContent = `${amt} DUST`;
+      document.getElementById('pubTo').textContent = to;
+      const hash = Math.random().toString(16).slice(2, 8);
+      document.getElementById('zkProof').textContent = `verified (${hash})`;
+    }
+
+    function copySnippet(id, btn) {
+      const content = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(content).then(() => {
         btn.textContent = 'Copied';
         setTimeout(() => (btn.textContent = 'Copy'), 1200);
       });
     }
 
-    const questions = [
+    const quizData = [
       {
-        q: 'Midnight par smart contracts kis language mein likhe jaate hain?',
-        opts: ['Solidity', 'Compact', 'Rust'],
+        q: 'Which language is used to write smart contracts on Midnight Network?',
+        opts: ['Solidity', 'Compact', 'Vyper'],
         ans: 1,
-        note: 'Compact Midnight ki apni contract language hai jo ZK proofs ke liye bani hai.'
+        note: 'Compact is Midnight’s dedicated language for privacy-preserving smart contracts.'
       },
       {
-        q: 'Midnight par DUST ka main kaam kya hai?',
-        opts: ['NFT minting', 'Transaction fuel / shielded resource', 'Staking governance only'],
-        ans: 1,
-        note: 'Jaise gas hoti hai, waise hi Midnight par transactions chalane ke liye DUST lagta hai.'
-      },
-      {
-        q: 'Witness data kahan rehta hai?',
-        opts: ['Public explorer par', 'Sirf user ke local device par', 'Discord server par'],
-        ans: 1,
-        note: 'Witness private hota hai—sirf usse bana proof chain par verify hota hai.'
-      },
-      {
-        q: 'Zero-Knowledge proof ka simple matlab kya hai?',
-        opts: ['Bina detail dikhaye sahi hone ka proof dena', 'Saara data delete kar dena', 'Password share karna'],
+        q: 'What is the primary role of DUST on Midnight?',
+        opts: ['Transaction fuel / shielded resource', 'NFT metadata storage', 'Governance voting only'],
         ans: 0,
-        note: 'Bas itna prove hota hai ki rule follow hua, bina secret reveal kiye.'
+        note: 'DUST powers transactions on Midnight while preserving privacy.'
+      },
+      {
+        q: 'Where does private witness data remain?',
+        opts: ['On the public block explorer', 'On the user’s local device', 'In an unencrypted mempool'],
+        ans: 1,
+        note: 'Witnesses stay local; only the resulting zero-knowledge proof goes on-chain.'
+      },
+      {
+        q: 'What does a zero-knowledge proof guarantee?',
+        opts: ['A statement is valid without revealing the underlying secret', 'All state is erased after execution', 'Private keys are shared with validators'],
+        ans: 0,
+        note: 'Verifiers confirm validity without learning private input values.'
       }
     ];
 
     let qIdx = 0;
     let score = 0;
-    let answered = false;
+    let locked = false;
 
-    function loadQuiz() {
-      const cur = questions[qIdx];
-      answered = false;
-      document.getElementById('quizProgress').textContent = `Question ${qIdx + 1} / ${questions.length}`;
-      document.getElementById('quizScore').textContent = `Score: ${score}`;
-      document.getElementById('quizQ').textContent = cur.q;
-      document.getElementById('quizFeedback').textContent = '';
-      document.getElementById('quizNext').style.display = 'none';
+    function renderQ() {
+      const item = quizData[qIdx];
+      locked = false;
+      document.getElementById('qProgress').textContent = `Question ${qIdx + 1} / ${quizData.length}`;
+      document.getElementById('qScore').textContent = `Score: ${score}`;
+      document.getElementById('qText').textContent = item.q;
+      document.getElementById('qNote').textContent = '';
+      document.getElementById('qNext').style.display = 'none';
 
-      const wrap = document.getElementById('quizOpts');
-      wrap.innerHTML = '';
-      cur.opts.forEach((opt, i) => {
+      const container = document.getElementById('qOptions');
+      container.innerHTML = '';
+      item.opts.forEach((opt, i) => {
         const b = document.createElement('button');
         b.className = 'quiz-opt';
         b.textContent = opt;
-        b.onclick = () => checkAns(i, b);
-        wrap.appendChild(b);
+        b.onclick = () => selectAnswer(i, b);
+        container.appendChild(b);
       });
     }
 
-    function checkAns(i, btn) {
-      if (answered) return;
-      answered = true;
-      const cur = questions[qIdx];
-      const all = document.querySelectorAll('.quiz-opt');
-      if (i === cur.ans) {
+    function selectAnswer(i, btn) {
+      if (locked) return;
+      locked = true;
+      const item = quizData[qIdx];
+      const buttons = document.querySelectorAll('.quiz-opt');
+      if (i === item.ans) {
         score++;
         btn.classList.add('correct');
       } else {
         btn.classList.add('wrong');
-        all[cur.ans].classList.add('correct');
+        buttons[item.ans].classList.add('correct');
       }
-      document.getElementById('quizScore').textContent = `Score: ${score}`;
-      document.getElementById('quizFeedback').textContent = cur.note;
-      const nextBtn = document.getElementById('quizNext');
-      nextBtn.style.display = 'block';
-      nextBtn.textContent = qIdx === questions.length - 1 ? 'Restart Quiz' : 'Next';
+      document.getElementById('qScore').textContent = `Score: ${score}`;
+      document.getElementById('qNote').textContent = item.note;
+      const next = document.getElementById('qNext');
+      next.style.display = 'block';
+      next.textContent = qIdx === quizData.length - 1 ? 'Restart Quiz' : 'Next Question';
     }
 
-    function nextQuestion() {
-      qIdx = (qIdx + 1) % questions.length;
+    function nextQ() {
+      qIdx = (qIdx + 1) % quizData.length;
       if (qIdx === 0) score = 0;
-      loadQuiz();
+      renderQ();
     }
 
-    loadQuiz();
-
-    function quickAsk(text) {
-      document.getElementById('chatInput').value = text;
-      sendChat();
-    }
-
-    function addMsg(text, who) {
-      const box = document.getElementById('chatBox');
-      const div = document.createElement('div');
-      div.className = `msg ${who}`;
-      div.textContent = text;
-      box.appendChild(div);
-      box.scrollTop = box.scrollHeight;
-    }
-
-    function getNyxReply(raw) {
-      const m = raw.toLowerCase();
-      if (m.includes('dust')) {
-        return 'Simple mein samjho toh Midnight par transactions chalane ka fuel hai. Jaise Ethereum par gas hoti hai, yahan DUST lagta hai—bas privacy ke saath.';
-      }
-      if (m.includes('compact')) {
-        return 'Compact Midnight ki contract language hai. Ismein tum decide karte ho kaunsa data public rahega aur kaunsa private proof ke peeche chhupa rahega.';
-      }
-      if (m.includes('simulate') || m.includes('send')) {
-        const num = (raw.match(/\d+/) || ['50'])[0];
-        document.getElementById('simAmount').value = num;
-        runSim();
-        return `Done. Simulator tab mein ${num} DUST update kar diya hai. Public chain par sab dikh jayega, Midnight par sirf proof verify hoga.`;
-      }
-      if (m.includes('zk') || m.includes('zero') || m.includes('proof')) {
-        return 'ZK proof ka seedha scene hai: bina apna secret dikhaye yeh prove kar dena ki transaction ya rule valid hai.';
-      }
-      if (m.includes('witness')) {
-        return 'Witness woh private data hai jo tumhare phone ya laptop par hi rehta hai. Blockchain ko uska sirf proof milta hai, actual value nahi.';
-      }
-      if (m.includes('hi') || m.includes('hey') || m.includes('hello')) {
-        return 'Hey. Kya dekhna hai—DUST, Compact snippets, ya koi transfer simulate karein?';
-      }
-      return 'Iska seedha jawab abhi mere paas fixed nahi hai, par DUST, Compact, ZK proofs, witness ya simulation ke baare mein kuch bhi puch lo.';
-    }
-
-    function sendChat() {
-      const inp = document.getElementById('chatInput');
-      const text = inp.value.trim();
-      if (!text) return;
-      addMsg(text, 'user');
-      inp.value = '';
-      setTimeout(() => addMsg(getNyxReply(text), 'bot'), 280);
-    }
+    renderQ();
   </script>
 </body>
 </html>
