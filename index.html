@@ -504,6 +504,163 @@
     .pill.warn .dot { background: var(--warn); }
     .pill.off { color: var(--err); border-color: rgba(196, 103, 93, 0.35); background: rgba(196, 103, 93, 0.08); }
     .pill.off .dot { background: var(--err); }
+
+    .x-link {
+      width: 32px; height: 32px; display: grid; place-items: center;
+      color: var(--text); background: var(--panel-elev);
+      border: 1px solid var(--line-strong); border-radius: 6px; text-decoration: none;
+    }
+    .x-link:hover { border-color: var(--accent); color: var(--accent); }
+
+    body::before {
+      background-image:
+        radial-gradient(1.2px 1.2px at 43% 21%, rgba(233,228,216,0.37), transparent),
+        radial-gradient(1.3px 1.3px at 14% 48%, rgba(232,217,176,0.8), transparent),
+        radial-gradient(1.3px 1.3px at 13% 57%, rgba(233,228,216,0.47), transparent),
+        radial-gradient(1.1px 1.1px at 9% 74%, rgba(233,228,216,0.46), transparent),
+        radial-gradient(1.4px 1.4px at 9% 75%, rgba(232,217,176,0.37), transparent),
+        radial-gradient(1.2px 1.2px at 73% 19%, rgba(232,217,176,0.42), transparent),
+        radial-gradient(1.5px 1.5px at 41% 73%, rgba(233,228,216,0.44), transparent),
+        radial-gradient(1.2px 1.2px at 83% 26%, rgba(232,217,176,0.62), transparent),
+        radial-gradient(1.1px 1.1px at 9% 81%, rgba(232,217,176,0.69), transparent),
+        radial-gradient(1.4px 1.4px at 42% 61%, rgba(232,217,176,0.58), transparent),
+        radial-gradient(1.5px 1.5px at 25% 91%, rgba(232,217,176,0.39), transparent),
+        radial-gradient(1.4px 1.4px at 65% 45%, rgba(233,228,216,0.49), transparent),
+        radial-gradient(1.3px 1.3px at 17% 67%, rgba(232,217,176,0.73), transparent),
+        radial-gradient(1.0px 1.0px at 64% 55%, rgba(233,228,216,0.68), transparent),
+        radial-gradient(1.2px 1.2px at 75% 42%, rgba(233,228,216,0.53), transparent),
+        radial-gradient(1.5px 1.5px at 60% 10%, rgba(233,228,216,0.82), transparent),
+        radial-gradient(1.0px 1.0px at 87% 10%, rgba(233,228,216,0.7), transparent),
+        radial-gradient(1.2px 1.2px at 89% 59%, rgba(233,228,216,0.54), transparent),
+        radial-gradient(1.2px 1.2px at 4% 61%, rgba(233,228,216,0.66), transparent),
+        radial-gradient(1.1px 1.1px at 29% 38%, rgba(232,217,176,0.47), transparent),
+        radial-gradient(1.1px 1.1px at 65% 12%, rgba(232,217,176,0.55), transparent),
+        radial-gradient(1.5px 1.5px at 19% 57%, rgba(232,217,176,0.49), transparent),
+        radial-gradient(1.5px 1.5px at 47% 89%, rgba(232,217,176,0.83), transparent),
+        radial-gradient(1.1px 1.1px at 24% 21%, rgba(233,228,216,0.47), transparent),
+        radial-gradient(1.2px 1.2px at 77% 25%, rgba(232,217,176,0.35), transparent),
+        radial-gradient(1.3px 1.3px at 49% 80%, rgba(233,228,216,0.83), transparent),
+        radial-gradient(1.4px 1.4px at 67% 81%, rgba(233,228,216,0.72), transparent),
+        radial-gradient(1.2px 1.2px at 89% 73%, rgba(232,217,176,0.55), transparent),
+        radial-gradient(1.0px 1.0px at 83% 53%, rgba(232,217,176,0.38), transparent),
+        radial-gradient(1.2px 1.2px at 22% 16%, rgba(232,217,176,0.38), transparent),
+        radial-gradient(1.1px 1.1px at 21% 70%, rgba(232,217,176,0.53), transparent),
+        radial-gradient(1.2px 1.2px at 28% 80%, rgba(233,228,216,0.67), transparent),
+        radial-gradient(1.3px 1.3px at 79% 48%, rgba(233,228,216,0.41), transparent),
+        radial-gradient(1.3px 1.3px at 61% 63%, rgba(232,217,176,0.39), transparent),
+        radial-gradient(1.2px 1.2px at 45% 96%, rgba(232,217,176,0.76), transparent),
+        radial-gradient(1.6px 1.6px at 4% 28%, rgba(232,217,176,0.61), transparent),
+        radial-gradient(1.5px 1.5px at 71% 5%, rgba(233,228,216,0.5), transparent),
+        radial-gradient(1.5px 1.5px at 13% 91%, rgba(233,228,216,0.61), transparent),
+        radial-gradient(1.3px 1.3px at 47% 30%, rgba(232,217,176,0.74), transparent),
+        radial-gradient(1.5px 1.5px at 30% 80%, rgba(233,228,216,0.84), transparent),
+        radial-gradient(1.4px 1.4px at 32% 53%, rgba(233,228,216,0.46), transparent),
+        radial-gradient(1.0px 1.0px at 47% 95%, rgba(232,217,176,0.36), transparent),
+        radial-gradient(1.4px 1.4px at 35% 26%, rgba(232,217,176,0.83), transparent),
+        radial-gradient(1.6px 1.6px at 94% 46%, rgba(232,217,176,0.53), transparent),
+        radial-gradient(1.1px 1.1px at 31% 62%, rgba(233,228,216,0.45), transparent),
+        radial-gradient(1.3px 1.3px at 80% 2%, rgba(233,228,216,0.68), transparent),
+        radial-gradient(1.1px 1.1px at 12% 86%, rgba(233,228,216,0.54), transparent),
+        radial-gradient(1.5px 1.5px at 27% 63%, rgba(233,228,216,0.57), transparent),
+        radial-gradient(1.2px 1.2px at 13% 94%, rgba(233,228,216,0.55), transparent),
+        radial-gradient(1.1px 1.1px at 94% 22%, rgba(232,217,176,0.41), transparent),
+        radial-gradient(1.1px 1.1px at 61% 85%, rgba(233,228,216,0.76), transparent),
+        radial-gradient(1.1px 1.1px at 86% 46%, rgba(232,217,176,0.62), transparent),
+        radial-gradient(1.1px 1.1px at 94% 85%, rgba(232,217,176,0.72), transparent),
+        radial-gradient(1.0px 1.0px at 26% 29%, rgba(233,228,216,0.46), transparent),
+        radial-gradient(1.2px 1.2px at 77% 43%, rgba(232,217,176,0.56), transparent);
+      animation: twinkle 6s ease-in-out infinite alternate;
+    }
+    html::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image:
+        radial-gradient(1.2px 1.2px at 96% 47%, rgba(233,228,216,0.68), transparent),
+        radial-gradient(1.2px 1.2px at 68% 55%, rgba(232,217,176,0.79), transparent),
+        radial-gradient(1.1px 1.1px at 21% 69%, rgba(233,228,216,0.79), transparent),
+        radial-gradient(1.2px 1.2px at 79% 2%, rgba(232,217,176,0.42), transparent),
+        radial-gradient(0.9px 0.9px at 81% 94%, rgba(233,228,216,0.38), transparent),
+        radial-gradient(1.0px 1.0px at 69% 73%, rgba(233,228,216,0.74), transparent),
+        radial-gradient(0.9px 0.9px at 9% 33%, rgba(232,217,176,0.37), transparent),
+        radial-gradient(0.8px 0.8px at 59% 73%, rgba(232,217,176,0.8), transparent),
+        radial-gradient(1.3px 1.3px at 43% 80%, rgba(232,217,176,0.65), transparent),
+        radial-gradient(1.1px 1.1px at 37% 59%, rgba(233,228,216,0.75), transparent),
+        radial-gradient(1.1px 1.1px at 33% 91%, rgba(233,228,216,0.79), transparent),
+        radial-gradient(1.2px 1.2px at 73% 27%, rgba(232,217,176,0.42), transparent),
+        radial-gradient(0.8px 0.8px at 58% 42%, rgba(232,217,176,0.47), transparent),
+        radial-gradient(1.2px 1.2px at 87% 40%, rgba(232,217,176,0.8), transparent),
+        radial-gradient(1.1px 1.1px at 93% 84%, rgba(233,228,216,0.42), transparent),
+        radial-gradient(1.2px 1.2px at 61% 30%, rgba(233,228,216,0.4), transparent),
+        radial-gradient(1.2px 1.2px at 22% 87%, rgba(232,217,176,0.43), transparent),
+        radial-gradient(1.0px 1.0px at 67% 53%, rgba(232,217,176,0.45), transparent),
+        radial-gradient(0.8px 0.8px at 94% 48%, rgba(232,217,176,0.63), transparent),
+        radial-gradient(1.0px 1.0px at 4% 51%, rgba(233,228,216,0.66), transparent),
+        radial-gradient(1.3px 1.3px at 10% 16%, rgba(233,228,216,0.74), transparent),
+        radial-gradient(0.9px 0.9px at 15% 12%, rgba(233,228,216,0.37), transparent),
+        radial-gradient(0.9px 0.9px at 36% 98%, rgba(233,228,216,0.56), transparent),
+        radial-gradient(0.9px 0.9px at 35% 53%, rgba(233,228,216,0.81), transparent),
+        radial-gradient(0.8px 0.8px at 91% 43%, rgba(233,228,216,0.38), transparent),
+        radial-gradient(0.9px 0.9px at 56% 11%, rgba(232,217,176,0.36), transparent),
+        radial-gradient(1.1px 1.1px at 35% 12%, rgba(232,217,176,0.46), transparent),
+        radial-gradient(0.8px 0.8px at 17% 60%, rgba(232,217,176,0.85), transparent),
+        radial-gradient(0.9px 0.9px at 36% 81%, rgba(232,217,176,0.61), transparent),
+        radial-gradient(0.9px 0.9px at 16% 22%, rgba(233,228,216,0.44), transparent),
+        radial-gradient(1.1px 1.1px at 82% 41%, rgba(232,217,176,0.45), transparent),
+        radial-gradient(0.9px 0.9px at 88% 24%, rgba(233,228,216,0.75), transparent),
+        radial-gradient(0.8px 0.8px at 6% 3%, rgba(233,228,216,0.6), transparent),
+        radial-gradient(0.9px 0.9px at 67% 62%, rgba(233,228,216,0.57), transparent),
+        radial-gradient(1.1px 1.1px at 85% 57%, rgba(233,228,216,0.62), transparent),
+        radial-gradient(1.1px 1.1px at 66% 41%, rgba(232,217,176,0.84), transparent),
+        radial-gradient(1.1px 1.1px at 92% 95%, rgba(232,217,176,0.55), transparent),
+        radial-gradient(0.8px 0.8px at 8% 18%, rgba(233,228,216,0.66), transparent),
+        radial-gradient(0.8px 0.8px at 57% 22%, rgba(232,217,176,0.68), transparent),
+        radial-gradient(1.3px 1.3px at 66% 87%, rgba(233,228,216,0.65), transparent);
+      animation: twinkle 9s ease-in-out 2s infinite alternate-reverse;
+    }
+    body::after {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image:
+        radial-gradient(ellipse 65% 38% at 88% 6%, rgba(58, 84, 140, 0.24), transparent 70%),
+        radial-gradient(ellipse 55% 34% at 8% 92%, rgba(66, 88, 128, 0.20), transparent 70%),
+        radial-gradient(ellipse 40% 24% at 50% 48%, rgba(40, 60, 100, 0.10), transparent 70%);
+    }
+    html::after {
+      content: ""; position: fixed; top: 9%; left: -10%; width: 110px; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(232, 217, 176, 0.9));
+      opacity: 0; pointer-events: none; z-index: 0;
+      animation: shoot 16s linear infinite;
+    }
+    @keyframes shoot {
+      0%, 90% { opacity: 0; transform: translate(0, 0) rotate(28deg); }
+      91% { opacity: 1; }
+      100% { opacity: 0; transform: translate(75vw, 40vh) rotate(28deg); }
+    }
+    .card { background: rgba(16, 21, 33, 0.80); }
+    @media (prefers-reduced-motion: reduce) {
+      body::before, html::before, html::after { animation: none; }
+    }
+
+    .link-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 11px 12px; margin-bottom: 7px; text-decoration: none; color: var(--text);
+      background: var(--panel-elev); border: 1px solid var(--line); border-radius: 6px;
+    }
+    .link-row:hover { border-color: var(--accent); }
+    .link-row b { display: block; font-weight: 500; font-size: 0.86rem; }
+    .link-row small { display: block; font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+    .link-row .arr { color: var(--accent); font-size: 1rem; }
+
+    :root { --nyx: #86a8d8; --dev: #7fb391; --auditor: #c98fa5; }
+    .av { width: 20px; height: 20px; }
+    .av-lg { width: 26px; height: 26px; }
+    .av-nyx { background: rgba(134, 168, 216, 0.14); border: 1px solid rgba(134, 168, 216, 0.45); color: var(--nyx); }
+    .av-dev { background: rgba(127, 179, 145, 0.14); border: 1px solid rgba(127, 179, 145, 0.45); color: var(--dev); }
+    .av-auditor { background: rgba(201, 143, 165, 0.14); border: 1px solid rgba(201, 143, 165, 0.45); color: var(--auditor); }
+    .msg-agent[data-agent="nyx"] { border-left: 2px solid var(--nyx); }
+    .msg-agent[data-agent="dev"] { border-left: 2px solid var(--dev); }
+    .msg-agent[data-agent="auditor"] { border-left: 2px solid var(--auditor); }
+    .msg-agent[data-agent="nyx"] .agent-label span:last-child { color: var(--nyx); }
+    .msg-agent[data-agent="dev"] .agent-label span:last-child { color: var(--dev); }
+    .msg-agent[data-agent="auditor"] .agent-label span:last-child { color: var(--auditor); }
   </style>
 </head>
 <body>
@@ -523,7 +680,9 @@
           <span>Multi-Agent Privacy Workspace</span>
         </div>
       </div>
-      <div class="pill" id="statusPill" role="status" aria-live="polite"><span class="dot"></span><span id="statusText">Checking</span></div>
+      <a class="x-link" href="https://x.com/adilashrafiam" target="_blank" rel="noopener" aria-label="Adil on X">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
     </header>
 
     <div class="tabs">
@@ -548,17 +707,17 @@
           <button class="agent-tag active" onclick="setMode('all', this)">All (3)</button>
           <button class="agent-tag" onclick="setMode('nyx', this)">
             <span class="av av-nyx" aria-hidden="true">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1"/><circle cx="12" cy="13.5" r="2.2"/><path d="M3 12v3M21 12v3"/></svg>
             </span>Nyx
           </button>
           <button class="agent-tag" onclick="setMode('dev', this)">
             <span class="av av-dev" aria-hidden="true">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="8 7 3 12 8 17"/><polyline points="16 7 21 12 16 17"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1"/><path d="M9.5 12l-1.5 1.5 1.5 1.5M14.5 12l1.5 1.5-1.5 1.5"/></svg>
             </span>Compact Dev
           </button>
           <button class="agent-tag" onclick="setMode('auditor', this)">
             <span class="av av-auditor" aria-hidden="true">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1"/><rect x="8" y="11.5" width="8" height="3" rx="1.5"/><path d="M10 17h4"/></svg>
             </span>ZK Auditor
           </button>
         </div>
@@ -705,6 +864,22 @@ export ledger count: Counter;</pre>
         <pre id="s3">witness secretValue(): Field;</pre>
         <p class="note">Remains local to the user device while only the proof is verified on-chain.</p>
       </div>
+
+      <div class="card card-featured">
+        <div class="section-head">
+          <h2>Docs &amp; Resources</h2>
+          <span class="badge badge-ok">Official</span>
+        </div>
+        <a class="link-row" href="https://docs.midnight.network/" target="_blank" rel="noopener"><span><b>Midnight Docs</b><small>docs.midnight.network</small></span><span class="arr">&#8599;</span></a>
+        <a class="link-row" href="https://docs.midnight.network/compact" target="_blank" rel="noopener"><span><b>Compact language</b><small>Write private smart contracts</small></span><span class="arr">&#8599;</span></a>
+        <a class="link-row" href="https://midnight.network/developer-hub" target="_blank" rel="noopener"><span><b>Developer hub</b><small>Tools, guides and starter kits</small></span><span class="arr">&#8599;</span></a>
+        <a class="link-row" href="https://midnight-tmnight-preprod.nethermind.dev/" target="_blank" rel="noopener"><span><b>Preprod faucet</b><small>Get test tokens</small></span><span class="arr">&#8599;</span></a>
+        <a class="link-row" href="https://midnight.network/whitepaper" target="_blank" rel="noopener"><span><b>Whitepaper</b><small>How the network works</small></span><span class="arr">&#8599;</span></a>
+        <a class="link-row" href="https://midnight.network/" target="_blank" rel="noopener"><span><b>Midnight website</b><small>midnight.network</small></span><span class="arr">&#8599;</span></a>
+        <a class="link-row" href="https://midnight.network/blog" target="_blank" rel="noopener"><span><b>Blog</b><small>News and updates</small></span><span class="arr">&#8599;</span></a>
+        <a class="link-row" href="https://discord.com/invite/midnightnetwork" target="_blank" rel="noopener"><span><b>Community</b><small>Discord and X</small></span><span class="arr">&#8599;</span></a>
+        <p class="note" style="margin-top: 10px;">Links open on the official Midnight sites.</p>
+      </div>
     </section>
 
     <section id="view-quiz" class="view">
@@ -758,13 +933,13 @@ export ledger count: Counter;</pre>
     function getAvatarHtml(name) {
       const n = (name || '').toLowerCase();
       if (n.includes('nyx')) {
-        return `<span class="av av-lg av-nyx" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg></span>`;
+        return `<span class="av av-lg av-nyx" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1"/><circle cx="12" cy="13.5" r="2.2"/><path d="M3 12v3M21 12v3"/></svg></span>`;
       }
       if (n.includes('compact') || n.includes('dev')) {
-        return `<span class="av av-lg av-dev" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="8 7 3 12 8 17"/><polyline points="16 7 21 12 16 17"/></svg></span>`;
+        return `<span class="av av-lg av-dev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1"/><path d="M9.5 12l-1.5 1.5 1.5 1.5M14.5 12l1.5 1.5-1.5 1.5"/></svg></span>`;
       }
       if (n.includes('auditor') || n.includes('zk')) {
-        return `<span class="av av-lg av-auditor" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/></svg></span>`;
+        return `<span class="av av-lg av-auditor" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1"/><rect x="8" y="11.5" width="8" height="3" rx="1.5"/><path d="M10 17h4"/></svg></span>`;
       }
       return '';
     }
@@ -818,6 +993,12 @@ export ledger count: Counter;</pre>
       const log = document.getElementById('chatLog');
       const div = document.createElement('div');
       div.className = `msg ${type === 'user' ? 'msg-user' : 'msg-agent'}`;
+      const ln = (labelText || '').toLowerCase();
+      if (type !== 'user') {
+        if (ln.includes('nyx')) div.dataset.agent = 'nyx';
+        else if (ln.includes('compact') || ln.includes('dev')) div.dataset.agent = 'dev';
+        else if (ln.includes('auditor') || ln.includes('zk')) div.dataset.agent = 'auditor';
+      }
       if (labelText) {
         const lbl = document.createElement('div');
         lbl.className = 'agent-label';
@@ -872,15 +1053,12 @@ export ledger count: Counter;</pre>
         pending.remove();
 
         if (res.ok && data.results && data.results.length > 0) {
-          setStatus('on');
           data.results.forEach(item => addBubble(item.reply, 'agent', item.name));
         } else {
-          setStatus('warn');
           addBubble(data.error || 'No response received. Check your API configuration.', 'agent', 'Error');
         }
       } catch {
         pending.remove();
-        setStatus(navigator.onLine ? 'warn' : 'off');
         addBubble('Could not reach /api/chat. Verify Vercel deployment and GROQ_API_KEY.', 'agent', 'Connection Error');
       }
     }
@@ -1102,31 +1280,6 @@ export circuit ${fnName}(): [] {
       el.textContent = local.toLocaleString('en-IN');
     }
 
-    const STATUS_LABELS = { on: 'Online', warn: 'API Error', off: 'Offline', check: 'Checking' };
-    function setStatus(state) {
-      const pill = document.getElementById('statusPill');
-      const text = document.getElementById('statusText');
-      if (!pill || !text) return;
-      pill.className = 'pill ' + (state === 'check' ? '' : state);
-      text.textContent = STATUS_LABELS[state] || 'Checking';
-    }
-    async function checkStatus() {
-      if (!navigator.onLine) { setStatus('off'); return; }
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 6000);
-      try {
-        await fetch('/api/chat', { method: 'GET', cache: 'no-store', signal: ctrl.signal });
-        setStatus('on');
-      } catch {
-        setStatus('off');
-      } finally {
-        clearTimeout(timer);
-      }
-    }
-    window.addEventListener('online', checkStatus);
-    window.addEventListener('offline', () => setStatus('off'));
-    setInterval(() => { if (!document.hidden) checkStatus(); }, 60000);
-    checkStatus();
 
     buildCompact();
     renderLeaderboard();
