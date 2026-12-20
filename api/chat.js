@@ -1,4 +1,4 @@
- export default async function handler(req, res) {
+  export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
@@ -11,7 +11,7 @@
   }
 
   const baseFacts =
-    'Key facts: Midnight Network is a data-protection / privacy-focused partner chain in the Cardano ecosystem. Compact is Midnight\'s smart contract programming language (NOT a blockchain). DUST is the shielded resource / transaction fuel. Midnight Sandbox is just this interactive web app.';
+    'Key facts: Midnight is its own blockchain, a data-protection partner chain alongside Cardano. It is NOT a Cardano layer, and its tokens do not live on Cardano. NIGHT is the public (unshielded) native token. Holding NIGHT generates DUST over time. DUST is a shielded, NON-transferable resource that only pays transaction fees and contract execution; it cannot be sent to other people, and it is not a gas token on Cardano. Compact is Midnight\'s smart contract language (NOT a blockchain). Never say DUST is transferable or lives on Cardano. If unsure, say so. Midnight Sandbox is just this interactive web app.';
 
   const agents = [
     {
