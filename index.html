@@ -659,7 +659,7 @@
     .link-row small { display: block; font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
     .link-row .arr { color: var(--accent); font-size: 1rem; }
 
-    :root { --nyx: #86a8d8; --dev: #7fb391; --auditor: #c98fa5; }
+    :root { --nyx: #38bdf8; --dev: #34d399; --auditor: #f472b6; }
     .av { width: 20px; height: 20px; }
     .av-lg { width: 26px; height: 26px; }
     .av-nyx { background: rgba(134, 168, 216, 0.14); border: 1px solid rgba(134, 168, 216, 0.45); color: var(--nyx); }
@@ -671,6 +671,15 @@
     .msg-agent[data-agent="nyx"] .agent-label span:last-child { color: var(--nyx); }
     .msg-agent[data-agent="dev"] .agent-label span:last-child { color: var(--dev); }
     .msg-agent[data-agent="auditor"] .agent-label span:last-child { color: var(--auditor); }
+      /* agent icons: window style, one colour per agent */
+    .agent-tag { padding: 7px 12px; font-size: 0.8rem; gap: 8px; }
+    .agent-tag[data-a="nyx"] { --c: var(--nyx); }
+    .agent-tag[data-a="dev"] { --c: var(--dev); }
+    .agent-tag[data-a="auditor"] { --c: var(--auditor); }
+    .agent-tag .av, .agent-label .av { background: none !important; border: none !important; width: auto; height: auto; border-radius: 0; }
+    .agent-tag[data-a] .av { opacity: 0.8; }
+    .agent-tag[data-a].active { background: color-mix(in srgb, var(--c) 14%, var(--panel-elev)); border-color: var(--c); color: var(--c); }
+    .agent-tag[data-a].active .av { opacity: 1; }
   </style>
 </head>
 <body>
@@ -715,19 +724,19 @@
 
         <div class="agent-strip">
           <button class="agent-tag active" onclick="setMode('all', this)">All (3)</button>
-          <button class="agent-tag" onclick="setMode('nyx', this)">
+          <button class="agent-tag" data-a="nyx" onclick="setMode('nyx', this)">
             <span class="av av-nyx" aria-hidden="true">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1"/><circle cx="12" cy="13.5" r="2.2"/><path d="M3 12v3M21 12v3"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="2.5" y="3" width="19" height="18" rx="3.5" stroke="currentColor" stroke-width="2.2"/><rect x="4" y="4.5" width="16" height="4" fill="currentColor"/><circle cx="6.6" cy="6.5" r=".95" fill="#0a0e17"/><circle cx="9.6" cy="6.5" r=".95" fill="#0a0e17"/><circle cx="12.6" cy="6.5" r=".95" fill="#0a0e17"/><rect x="8.2" y="12" width="2.5" height="5.5" rx=".7" fill="currentColor"/><rect x="13.3" y="12" width="2.5" height="5.5" rx=".7" fill="currentColor"/></svg>
             </span>Nyx
           </button>
-          <button class="agent-tag" onclick="setMode('dev', this)">
+          <button class="agent-tag" data-a="dev" onclick="setMode('dev', this)">
             <span class="av av-dev" aria-hidden="true">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1"/><path d="M9.5 12l-1.5 1.5 1.5 1.5M14.5 12l1.5 1.5-1.5 1.5"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="2.5" y="3" width="19" height="18" rx="3.5" stroke="currentColor" stroke-width="2.2"/><rect x="4" y="4.5" width="16" height="4" fill="currentColor"/><circle cx="6.6" cy="6.5" r=".95" fill="#0a0e17"/><circle cx="9.6" cy="6.5" r=".95" fill="#0a0e17"/><circle cx="12.6" cy="6.5" r=".95" fill="#0a0e17"/><rect x="8.2" y="12" width="2.5" height="5.5" rx=".7" fill="currentColor"/><rect x="13.3" y="12" width="2.5" height="5.5" rx=".7" fill="currentColor"/></svg>
             </span>Compact Dev
           </button>
-          <button class="agent-tag" onclick="setMode('auditor', this)">
+          <button class="agent-tag" data-a="auditor" onclick="setMode('auditor', this)">
             <span class="av av-auditor" aria-hidden="true">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1"/><rect x="8" y="11.5" width="8" height="3" rx="1.5"/><path d="M10 17h4"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="2.5" y="3" width="19" height="18" rx="3.5" stroke="currentColor" stroke-width="2.2"/><rect x="4" y="4.5" width="16" height="4" fill="currentColor"/><circle cx="6.6" cy="6.5" r=".95" fill="#0a0e17"/><circle cx="9.6" cy="6.5" r=".95" fill="#0a0e17"/><circle cx="12.6" cy="6.5" r=".95" fill="#0a0e17"/><rect x="8.2" y="12" width="2.5" height="5.5" rx=".7" fill="currentColor"/><rect x="13.3" y="12" width="2.5" height="5.5" rx=".7" fill="currentColor"/></svg>
             </span>ZK Auditor
           </button>
         </div>
@@ -943,13 +952,13 @@ export ledger count: Counter;</pre>
     function getAvatarHtml(name) {
       const n = (name || '').toLowerCase();
       if (n.includes('nyx')) {
-        return `<span class="av av-lg av-nyx" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1"/><circle cx="12" cy="13.5" r="2.2"/><path d="M3 12v3M21 12v3"/></svg></span>`;
+        return `<span class="av av-lg av-nyx" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="2.5" y="3" width="19" height="18" rx="3.5" stroke="currentColor" stroke-width="2.2"/><rect x="4" y="4.5" width="16" height="4" fill="currentColor"/><circle cx="6.6" cy="6.5" r=".95" fill="#0a0e17"/><circle cx="9.6" cy="6.5" r=".95" fill="#0a0e17"/><circle cx="12.6" cy="6.5" r=".95" fill="#0a0e17"/><rect x="8.2" y="12" width="2.5" height="5.5" rx=".7" fill="currentColor"/><rect x="13.3" y="12" width="2.5" height="5.5" rx=".7" fill="currentColor"/></svg></span>`;
       }
       if (n.includes('compact') || n.includes('dev')) {
-        return `<span class="av av-lg av-dev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1"/><path d="M9.5 12l-1.5 1.5 1.5 1.5M14.5 12l1.5 1.5-1.5 1.5"/></svg></span>`;
+        return `<span class="av av-lg av-dev" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="2.5" y="3" width="19" height="18" rx="3.5" stroke="currentColor" stroke-width="2.2"/><rect x="4" y="4.5" width="16" height="4" fill="currentColor"/><circle cx="6.6" cy="6.5" r=".95" fill="#0a0e17"/><circle cx="9.6" cy="6.5" r=".95" fill="#0a0e17"/><circle cx="12.6" cy="6.5" r=".95" fill="#0a0e17"/><rect x="8.2" y="12" width="2.5" height="5.5" rx=".7" fill="currentColor"/><rect x="13.3" y="12" width="2.5" height="5.5" rx=".7" fill="currentColor"/></svg></span>`;
       }
       if (n.includes('auditor') || n.includes('zk')) {
-        return `<span class="av av-lg av-auditor" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1"/><rect x="8" y="11.5" width="8" height="3" rx="1.5"/><path d="M10 17h4"/></svg></span>`;
+        return `<span class="av av-lg av-auditor" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="2.5" y="3" width="19" height="18" rx="3.5" stroke="currentColor" stroke-width="2.2"/><rect x="4" y="4.5" width="16" height="4" fill="currentColor"/><circle cx="6.6" cy="6.5" r=".95" fill="#0a0e17"/><circle cx="9.6" cy="6.5" r=".95" fill="#0a0e17"/><circle cx="12.6" cy="6.5" r=".95" fill="#0a0e17"/><rect x="8.2" y="12" width="2.5" height="5.5" rx=".7" fill="currentColor"/><rect x="13.3" y="12" width="2.5" height="5.5" rx=".7" fill="currentColor"/></svg></span>`;
       }
       return '';
     }
